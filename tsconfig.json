@@ -24,6 +24,8 @@
     "allowSyntheticDefaultImports": true,
 
     "strict": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "moduleDetection": "force",
     "skipLibCheck": true
   },

@@ -1,6 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
 import { AppError } from "../errors/app.error";
-import { env } from "../config/env.config";
+import { env } from "../../config/env.config";
 
 interface ErrorResponse {
   success: false;
