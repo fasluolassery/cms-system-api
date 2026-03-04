@@ -1,7 +1,8 @@
 import { AppError } from "./app.error";
+import { StatusCodes, ResponseMessages, ErrorCodes } from "../../constants/status-codes.constant";
 
 export class UnauthorizedError extends AppError {
-  constructor(message = "Unauthorized") {
-    super(403, message, "UNAUTHORIZED");
+  constructor(message: string = ResponseMessages.GENERIC.UNAUTHORIZED) {
+    super(StatusCodes.UNAUTHORIZED, message, ErrorCodes.UNAUTHORIZED);
   }
 }

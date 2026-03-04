@@ -1,6 +1,6 @@
-import type { User } from "@prisma/client";
+import { RegisterDto, LoginDto, UserDto, LoginResult } from "../dtos/auth.dto";
 
 export interface IAuthService {
-  register(data: any): Promise<{ user: User; token: string }>;
-  login(credentials: any): Promise<{ user: User; token: string }>;
+  register(data: RegisterDto): Promise<UserDto>;
+  login(credentials: LoginDto): Promise<LoginResult>;
 }
