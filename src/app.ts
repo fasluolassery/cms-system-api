@@ -1,14 +1,21 @@
 import express, { type Application, type Request, type Response } from "express";
 import cors from "cors";
+import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import { notFoundHandler } from "./middlewares/not-found.middleware";
-import { errorHandlerMiddleware } from "./middlewares/error-handler.middleware";
+import pinoHttp from "pino-http";
+import { logger } from "./shared/logger/logger";
+import { notFoundHandler } from "./shared/middlewares/not-found.middleware";
+import { errorHandlerMiddleware } from "./shared/middlewares/error-handler.middleware";
+import { authRouter } from "./modules/auth/auth.routes";
 
 export const createApp = (): Application => {
   const app = express();
 
   // Security headers
-  //! app.use(helmet());
+  app.use(helmet());
+
+  // Logging
+  app.use(pinoHttp({ logger }));
 
   // CORS configuration
   app.use(
@@ -24,6 +31,9 @@ export const createApp = (): Application => {
 
   // Cookies
   app.use(cookieParser());
+
+  // Modular Routes
+  app.use("/api/auth", authRouter);
 
   // Health route
   app.get("/api/health", (_req: Request, res: Response) => {
