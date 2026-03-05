@@ -1,11 +1,14 @@
 import { type Request, type Response, type NextFunction } from "express";
 import { AppError } from "../errors/app.error";
 import { env } from "../../config/env.config";
+import { StatusCodes, ResponseMessages, ErrorCodes } from "../../constants/status-codes.constant";
+import { ValidationError } from "../errors/validation.error";
 
 interface ErrorResponse {
   success: false;
   message: string;
   errorCode: string;
+  details?: unknown;
 }
 
 export const errorHandlerMiddleware = (
@@ -14,14 +17,18 @@ export const errorHandlerMiddleware = (
   res: Response,
   _next: NextFunction,
 ): void => {
-  let statusCode = 500;
-  let message = "Internal Server Error";
-  let errorCode = "INTERNAL_SERVER_ERROR";
+  let statusCode: number = StatusCodes.INTERNAL_SERVER_ERROR;
+  let message: string = ResponseMessages.GENERIC.INTERNAL_SERVER_ERROR;
+  let errorCode: string = ErrorCodes.INTERNAL_SERVER_ERROR;
+  let details: unknown = undefined;
 
   if (err instanceof AppError) {
     statusCode = err.statusCode;
     message = err.message;
     errorCode = err.errorCode;
+    if (err instanceof ValidationError) {
+      details = err.details;
+    }
   } else if (err instanceof Error) {
     message = err.message;
   }
@@ -30,6 +37,7 @@ export const errorHandlerMiddleware = (
     success: false,
     message,
     errorCode,
+    ...(details ? { details } : {}),
   };
 
   // Structured logging

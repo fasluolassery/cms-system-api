@@ -1,53 +1,87 @@
 import { injectable, inject } from "inversify";
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import { TYPES } from "../../constants/types";
-import { env } from "../../config/env.config";
-import type { IUserRepository } from "../user/interfaces/user-repository.interface";
-import type { IAuthService } from "./interfaces/auth-service.interface";
-import { UnauthorizedError } from "../../shared/errors/unauthorized.error";
-import { ConflictError } from "../../shared/errors/conflict.error";
+import { RegisterDto, LoginDto, LoginResult, AuthUserDto, RefreshTokenResult } from "./dtos";
+import { ConflictError, UnauthorizedError } from "../../shared/errors";
+import {
+  comparePassword,
+  generateTokens,
+  hashPassword,
+  TokenPayload,
+  verifyRefreshToken,
+} from "../../shared/utils";
+import { ResponseMessages, TYPES } from "../../constants";
+import { IAuthService } from "./interfaces";
+import { IUserRepository } from "../user/interfaces";
+import { mapToAuthUserDto } from "./mappers/auth.mapper";
 
 @injectable()
 export class AuthService implements IAuthService {
-  constructor(
-    @inject(TYPES.UserRepository) private userRepository: IUserRepository
-  ) {}
+  constructor(@inject(TYPES.UserRepository) private userRepository: IUserRepository) {}
 
-  async register(data: any) {
+  async register(data: RegisterDto): Promise<AuthUserDto> {
     const existingUser = await this.userRepository.findByEmail(data.email);
     if (existingUser) {
-      throw new ConflictError("Email already in use");
+      throw new ConflictError(ResponseMessages.AUTH.USER_ALREADY_EXISTS);
     }
 
-    const hashedPassword = await bcrypt.hash(data.password, 10);
+    const hashedPassword = await hashPassword(data.password);
     const user = await this.userRepository.create({
       ...data,
       password: hashedPassword,
     });
 
-    return this.generateToken(user);
+    return mapToAuthUserDto(user);
   }
 
-  async login(credentials: any) {
+  async login(credentials: LoginDto): Promise<LoginResult> {
     const user = await this.userRepository.findByEmail(credentials.email);
     if (!user) {
-      throw new UnauthorizedError("Invalid credentials");
+      throw new UnauthorizedError(ResponseMessages.AUTH.INVALID_CREDENTIALS);
     }
 
-    const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
+    const isPasswordValid = await comparePassword(credentials.password, user.password);
     if (!isPasswordValid) {
-      throw new UnauthorizedError("Invalid credentials");
+      throw new UnauthorizedError(ResponseMessages.AUTH.INVALID_CREDENTIALS);
     }
 
-    return this.generateToken(user);
+    if (user.isBlocked) {
+      throw new UnauthorizedError(ResponseMessages.AUTH.ACCOUNT_BLOCKED);
+    }
+
+    const userDto: AuthUserDto = mapToAuthUserDto(user);
+
+    const tokens = generateTokens({
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    });
+
+    return {
+      user: userDto,
+      ...tokens,
+    };
   }
 
-  private generateToken(user: any) {
-    const payload = { id: user.id, email: user.email, role: user.role };
-    const token = jwt.sign(payload, env.JWT_SECRET as string, {
-      expiresIn: env.JWT_EXPIRES_IN as any,
+  async refreshToken(token: string): Promise<RefreshTokenResult> {
+    if (!token) throw new UnauthorizedError(ResponseMessages.AUTH.REFRESH_TOKEN_REQUIRED);
+
+    let payload: TokenPayload;
+    try {
+      payload = verifyRefreshToken(token);
+    } catch {
+      throw new UnauthorizedError(ResponseMessages.AUTH.INVALID_REFRESH_TOKEN);
+    }
+
+    const user = await this.userRepository.findById(payload.id);
+
+    if (!user) throw new UnauthorizedError(ResponseMessages.AUTH.SESSION_INVALID);
+    if (user.isBlocked) throw new UnauthorizedError(ResponseMessages.AUTH.ACCOUNT_BLOCKED);
+
+    const tokens = generateTokens({
+      id: user.id,
+      email: user.email,
+      role: user.role,
     });
-    return { user, token };
+
+    return tokens;
   }
 }

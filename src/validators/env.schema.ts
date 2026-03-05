@@ -9,6 +9,9 @@ export const envSchema = z.object({
     .refine((val) => Number.isInteger(val) && val > 0, {
       message: "PORT must be a positive integer",
     }),
-  JWT_SECRET: z.string().min(1, "JWT_SECRET is required"),
-  JWT_EXPIRES_IN: z.string().default("1d"),
+  DATABASE_URL: z.string().min(1, { message: "DATABASE_URL is required" }),
+  JWT_ACCESS_SECRET: z.string().min(1, { message: "JWT_ACCESS_SECRET is required" }),
+  JWT_ACCESS_EXPIRES_IN: z.string().default("15m"),
+  JWT_REFRESH_SECRET: z.string().min(1, { message: "JWT_REFRESH_SECRET is required" }),
+  JWT_REFRESH_EXPIRES_IN: z.string().default("7d"),
 });

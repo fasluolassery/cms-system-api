@@ -1,8 +1,10 @@
-import type { User } from "@prisma/client";
-import type { IBaseRepository } from "../../../shared/interfaces/base-repository.interface";
+import type { User, Prisma } from "@prisma/client";
 
-export interface IUserRepository extends IBaseRepository<User> {
-  findByEmail(email: string): Promise<User | null>;
+export interface IUserRepository {
+  create(data: Prisma.UserCreateInput): Promise<User>;
   findById(id: string): Promise<User | null>;
+  findByEmail(email: string): Promise<User | null>;
+  update(id: string, data: Prisma.UserUpdateInput): Promise<User>;
+  delete(id: string): Promise<User>;
   findAll(): Promise<User[]>;
 }

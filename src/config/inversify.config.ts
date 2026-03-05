@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import { Container } from "inversify";
-import { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 import { TYPES } from "../constants/types";
 import { logger } from "../shared/logger/logger";
 import { prisma } from "./prisma.config";
@@ -20,7 +20,6 @@ container.bind<PrismaClient>(TYPES.PrismaService).toConstantValue(prisma);
 container.bind(TYPES.Logger).toConstantValue(logger);
 
 // Auth Module
-
 container.bind<IUserRepository>(TYPES.UserRepository).to(UserRepository);
 container.bind<IAuthService>(TYPES.AuthService).to(AuthService);
 container.bind<IAuthController>(TYPES.AuthController).to(AuthController);

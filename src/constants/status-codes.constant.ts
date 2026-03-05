@@ -1,0 +1,37 @@
+import { StatusCodes, ReasonPhrases } from "http-status-codes";
+
+export { StatusCodes, ReasonPhrases };
+
+export const ResponseMessages = {
+  AUTH: {
+    REGISTER_SUCCESS: "User registered successfully",
+    LOGIN_SUCCESS: "Login successful",
+    TOKEN_REFRESH_SUCCESS: "Access token refreshed successfully",
+
+    USER_ALREADY_EXISTS: "A user with this email already exists",
+    INVALID_CREDENTIALS: "Invalid email or password",
+    ACCOUNT_BLOCKED: "Your account has been blocked. Please contact support.",
+
+    REFRESH_TOKEN_REQUIRED: "Refresh token is required",
+    INVALID_REFRESH_TOKEN: "Invalid or expired refresh token",
+    SESSION_INVALID: "Session is no longer valid. Please login again",
+  },
+  GENERIC: {
+    SUCCESS: "Operation completed successfully",
+    INTERNAL_SERVER_ERROR: "An unexpected server error occurred",
+    VALIDATION_FAILED: "Request validation failed",
+    NOT_FOUND: "Requested resource was not found",
+    BAD_REQUEST: "Invalid request",
+    UNAUTHORIZED: "Authentication required",
+    CONFLICT: "Resource conflict detected",
+  },
+} as const;
+
+export const ErrorCodes = {
+  VALIDATION: "VALIDATION_ERROR",
+  NOT_FOUND: "NOT_FOUND",
+  UNAUTHORIZED: "UNAUTHORIZED",
+  CONFLICT: "CONFLICT",
+  BAD_REQUEST: "BAD_REQUEST",
+  INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
+} as const;
