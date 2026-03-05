@@ -1,4 +1,4 @@
-import { Response } from "express";
+import type { Response } from "express";
 import { StatusCodes } from "../../constants/status-codes.constant";
 
 interface SuccessResponse<T> {
@@ -14,7 +14,7 @@ export const sendSuccess = <T>(
   res: Response,
   message: string,
   data?: T,
-  statusCode: number = StatusCodes.OK
+  statusCode: number = StatusCodes.OK,
 ): Response => {
   const response: SuccessResponse<T> = {
     success: true,

@@ -1,28 +1,33 @@
 import { injectable, inject } from "inversify";
-import type { PrismaClient, User } from "@prisma/client";
+import type { Prisma, PrismaClient, User } from "@prisma/client";
 import { TYPES } from "../../constants/types";
-import { BaseRepository } from "../../shared/repositories/base.repository";
 import type { IUserRepository } from "./interfaces/user-repository.interface";
 
 @injectable()
-export class UserRepository extends BaseRepository<User> implements IUserRepository {
-  constructor(
-    @inject(TYPES.PrismaService) prisma: PrismaClient
-  ) {
-    super(prisma, prisma.user);
-  }
+export class UserRepository implements IUserRepository {
+  constructor(@inject(TYPES.PrismaService) private _prisma: PrismaClient) {}
 
-  async findByEmail(email: string): Promise<User | null> {
-    return this.findUnique({ email });
+  async create(data: Prisma.UserCreateInput): Promise<User> {
+    return this._prisma.user.create({ data });
   }
 
   async findById(id: string): Promise<User | null> {
-    return this.findUnique({ id });
+    return this._prisma.user.findUnique({ where: { id } });
+  }
+
+  async findByEmail(email: string): Promise<User | null> {
+    return this._prisma.user.findUnique({ where: { email } });
+  }
+
+  async update(id: string, data: Prisma.UserUpdateInput): Promise<User> {
+    return this._prisma.user.update({ where: { id }, data });
+  }
+
+  async delete(id: string): Promise<User> {
+    return this._prisma.user.delete({ where: { id } });
   }
 
   async findAll(): Promise<User[]> {
-    return this.findMany();
+    return this._prisma.user.findMany();
   }
-
-  // create, update, delete are handled by BaseRepository
 }

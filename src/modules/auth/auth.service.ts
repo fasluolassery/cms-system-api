@@ -1,24 +1,26 @@
 import { injectable, inject } from "inversify";
-import { hashPassword, comparePassword } from "../../shared/utils/hash.util";
-import { TYPES } from "../../constants/types";
-import type { IUserRepository } from "../user/interfaces/user-repository.interface";
-import type { IAuthService } from "./interfaces/auth-service.interface";
-import { UnauthorizedError } from "../../shared/errors/unauthorized.error";
-import { ConflictError } from "../../shared/errors/conflict.error";
-import { ResponseMessages } from "../../constants/status-codes.constant";
-import { RegisterDto, LoginDto, UserDto, LoginResult } from "./dtos/auth.dto";
-import { generateTokens } from "../../shared/utils/jwt.util";
+import { RegisterDto, LoginDto, LoginResult, AuthUserDto, RefreshTokenResult } from "./dtos";
+import { ConflictError, UnauthorizedError } from "../../shared/errors";
+import {
+  comparePassword,
+  generateTokens,
+  hashPassword,
+  TokenPayload,
+  verifyRefreshToken,
+} from "../../shared/utils";
+import { ResponseMessages, TYPES } from "../../constants";
+import { IAuthService } from "./interfaces";
+import { IUserRepository } from "../user/interfaces";
+import { mapToAuthUserDto } from "./mappers/auth.mapper";
 
 @injectable()
 export class AuthService implements IAuthService {
-  constructor(
-    @inject(TYPES.UserRepository) private userRepository: IUserRepository
-  ) {}
+  constructor(@inject(TYPES.UserRepository) private userRepository: IUserRepository) {}
 
-  async register(data: RegisterDto): Promise<UserDto> {
+  async register(data: RegisterDto): Promise<AuthUserDto> {
     const existingUser = await this.userRepository.findByEmail(data.email);
     if (existingUser) {
-      throw new ConflictError(ResponseMessages.AUTH.ALREADY_EXISTS);
+      throw new ConflictError(ResponseMessages.AUTH.USER_ALREADY_EXISTS);
     }
 
     const hashedPassword = await hashPassword(data.password);
@@ -27,12 +29,7 @@ export class AuthService implements IAuthService {
       password: hashedPassword,
     });
 
-    return {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role,
-    };
+    return mapToAuthUserDto(user);
   }
 
   async login(credentials: LoginDto): Promise<LoginResult> {
@@ -50,12 +47,7 @@ export class AuthService implements IAuthService {
       throw new UnauthorizedError(ResponseMessages.AUTH.ACCOUNT_BLOCKED);
     }
 
-    const userDto: UserDto = {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role,
-    };
+    const userDto: AuthUserDto = mapToAuthUserDto(user);
 
     const tokens = generateTokens({
       id: user.id,
@@ -67,5 +59,29 @@ export class AuthService implements IAuthService {
       user: userDto,
       ...tokens,
     };
+  }
+
+  async refreshToken(token: string): Promise<RefreshTokenResult> {
+    if (!token) throw new UnauthorizedError(ResponseMessages.AUTH.REFRESH_TOKEN_REQUIRED);
+
+    let payload: TokenPayload;
+    try {
+      payload = verifyRefreshToken(token);
+    } catch {
+      throw new UnauthorizedError(ResponseMessages.AUTH.INVALID_REFRESH_TOKEN);
+    }
+
+    const user = await this.userRepository.findById(payload.id);
+
+    if (!user) throw new UnauthorizedError(ResponseMessages.AUTH.SESSION_INVALID);
+    if (user.isBlocked) throw new UnauthorizedError(ResponseMessages.AUTH.ACCOUNT_BLOCKED);
+
+    const tokens = generateTokens({
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    });
+
+    return tokens;
   }
 }

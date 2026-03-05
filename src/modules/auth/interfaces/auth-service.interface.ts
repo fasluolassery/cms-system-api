@@ -1,6 +1,7 @@
-import { RegisterDto, LoginDto, UserDto, LoginResult } from "../dtos/auth.dto";
+import type { AuthUserDto, LoginDto, LoginResult, RefreshTokenResult, RegisterDto } from "../dtos";
 
 export interface IAuthService {
-  register(data: RegisterDto): Promise<UserDto>;
+  register(data: RegisterDto): Promise<AuthUserDto>;
   login(credentials: LoginDto): Promise<LoginResult>;
+  refreshToken(token: string): Promise<RefreshTokenResult>;
 }

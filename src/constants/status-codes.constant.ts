@@ -6,18 +6,24 @@ export const ResponseMessages = {
   AUTH: {
     REGISTER_SUCCESS: "User registered successfully",
     LOGIN_SUCCESS: "Login successful",
-    ALREADY_EXISTS: "User with this email already exists",
+    TOKEN_REFRESH_SUCCESS: "Access token refreshed successfully",
+
+    USER_ALREADY_EXISTS: "A user with this email already exists",
     INVALID_CREDENTIALS: "Invalid email or password",
     ACCOUNT_BLOCKED: "Your account has been blocked. Please contact support.",
+
+    REFRESH_TOKEN_REQUIRED: "Refresh token is required",
+    INVALID_REFRESH_TOKEN: "Invalid or expired refresh token",
+    SESSION_INVALID: "Session is no longer valid. Please login again",
   },
   GENERIC: {
     SUCCESS: "Operation completed successfully",
-    INTERNAL_SERVER_ERROR: "An unexpected error occurred",
-    VALIDATION_FAILED: "Input validation failed",
-    NOT_FOUND: "Resource not found",
-    BAD_REQUEST: "Bad request",
-    UNAUTHORIZED: "Unauthorized access",
-    CONFLICT: "Conflict occurred",
+    INTERNAL_SERVER_ERROR: "An unexpected server error occurred",
+    VALIDATION_FAILED: "Request validation failed",
+    NOT_FOUND: "Requested resource was not found",
+    BAD_REQUEST: "Invalid request",
+    UNAUTHORIZED: "Authentication required",
+    CONFLICT: "Resource conflict detected",
   },
 } as const;
 

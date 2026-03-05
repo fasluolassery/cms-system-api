@@ -1,27 +1,34 @@
 import { Request, Response } from "express";
 import { injectable, inject } from "inversify";
-import type { IAuthService } from "./interfaces/auth-service.interface";
-import type { IAuthController } from "./interfaces/auth-controller.interface";
 import { TYPES } from "../../constants/types";
 import { sendSuccess } from "../../shared/utils/response.util";
 import { StatusCodes, ResponseMessages } from "../../constants/status-codes.constant";
 import { cookieOptions } from "../../config/cookie.config";
+import { LoginDto, RegisterDto } from "./dtos";
+import { IAuthController, IAuthService } from "./interfaces";
 
 @injectable()
 export class AuthController implements IAuthController {
-  constructor(
-    @inject(TYPES.AuthService) private authService: IAuthService
-  ) {}
+  constructor(@inject(TYPES.AuthService) private authService: IAuthService) {}
 
   async register(req: Request, res: Response): Promise<void> {
-    const result = await this.authService.register(req.body);
+    const result = await this.authService.register(req.body as RegisterDto);
     sendSuccess(res, ResponseMessages.AUTH.REGISTER_SUCCESS, result, StatusCodes.CREATED);
   }
 
   async login(req: Request, res: Response): Promise<void> {
-    const { user, accessToken, refreshToken } = await this.authService.login(req.body);
+    const { user, accessToken, refreshToken } = await this.authService.login(req.body as LoginDto);
     res.cookie("refreshToken", refreshToken, cookieOptions);
 
     sendSuccess(res, ResponseMessages.AUTH.LOGIN_SUCCESS, { user, accessToken }, StatusCodes.OK);
+  }
+
+  async refreshToken(req: Request, res: Response): Promise<void> {
+    const refreshToken = req.cookies.refreshToken as string;
+    const { accessToken, refreshToken: newRefreshToken } =
+      await this.authService.refreshToken(refreshToken);
+
+    res.cookie("refreshToken", newRefreshToken, cookieOptions);
+    sendSuccess(res, ResponseMessages.AUTH.TOKEN_REFRESH_SUCCESS, { accessToken }, StatusCodes.OK);
   }
 }

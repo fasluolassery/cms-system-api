@@ -4,7 +4,7 @@ import { TYPES } from "../../constants/types";
 import type { IAuthController } from "./interfaces/auth-controller.interface";
 import asyncHandler from "express-async-handler";
 import { validate } from "../../shared/middlewares/validation.middleware";
-import { RegisterSchema, LoginSchema } from "./dtos/auth.dto";
+import { LoginSchema, RegisterSchema } from "./dtos";
 
 const authRouter = Router();
 const authController = container.get<IAuthController>(TYPES.AuthController);
@@ -12,12 +12,15 @@ const authController = container.get<IAuthController>(TYPES.AuthController);
 authRouter.post(
   "/register",
   validate(RegisterSchema),
-  asyncHandler(authController.register.bind(authController))
+  asyncHandler(authController.register.bind(authController)),
 );
+
 authRouter.post(
   "/login",
   validate(LoginSchema),
-  asyncHandler(authController.login.bind(authController))
+  asyncHandler(authController.login.bind(authController)),
 );
+
+authRouter.post("/refresh-token", asyncHandler(authController.refreshToken.bind(authController)));
 
 export { authRouter };

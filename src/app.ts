@@ -1,21 +1,17 @@
 import express, { type Application, type Request, type Response } from "express";
 import cors from "cors";
-import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import pinoHttp from "pino-http";
-import { logger } from "./shared/logger/logger";
-import { notFoundHandler } from "./shared/middlewares/not-found.middleware";
-import { errorHandlerMiddleware } from "./shared/middlewares/error-handler.middleware";
 import { authRouter } from "./modules/auth/auth.routes";
+import { errorHandlerMiddleware, notFoundHandler } from "./shared/middlewares";
 
 export const createApp = (): Application => {
   const app = express();
 
   // Security headers
-  app.use(helmet());
+  // app.use(helmet());
 
   // Logging
-  app.use(pinoHttp({ logger }));
+  // app.use(pinoHttp({ logger }));
 
   // CORS configuration
   app.use(

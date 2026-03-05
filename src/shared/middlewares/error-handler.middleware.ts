@@ -8,7 +8,7 @@ interface ErrorResponse {
   success: false;
   message: string;
   errorCode: string;
-  details?: any;
+  details?: unknown;
 }
 
 export const errorHandlerMiddleware = (
@@ -20,7 +20,7 @@ export const errorHandlerMiddleware = (
   let statusCode: number = StatusCodes.INTERNAL_SERVER_ERROR;
   let message: string = ResponseMessages.GENERIC.INTERNAL_SERVER_ERROR;
   let errorCode: string = ErrorCodes.INTERNAL_SERVER_ERROR;
-  let details: any = undefined;
+  let details: unknown = undefined;
 
   if (err instanceof AppError) {
     statusCode = err.statusCode;

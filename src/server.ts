@@ -1,7 +1,8 @@
+import { env, connectDB } from "./config";
 import { createApp } from "./app";
-import { env } from "./config/env.config";
 
-const startServer = () => {
+const startServer = async () => {
+  await connectDB();
   const app = createApp();
 
   const server = app.listen(env.PORT, () => {
@@ -14,4 +15,4 @@ const startServer = () => {
   });
 };
 
-startServer();
+void startServer();
