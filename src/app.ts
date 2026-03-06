@@ -3,7 +3,8 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { authRouter } from "./modules/auth/auth.routes";
 import { errorHandlerMiddleware, notFoundHandler } from "./shared/middlewares";
-import { userRouter } from "./modules/user/user.router";
+import { userRouter } from "./modules/user/user.routes";
+import { adminRouter } from "./modules/admin/admin.routes";
 
 export const createApp = (): Application => {
   const app = express();
@@ -32,6 +33,7 @@ export const createApp = (): Application => {
   // Modular Routes
   app.use("/api/auth", authRouter);
   app.use("/api/users", userRouter);
+  app.use("/api/admin", adminRouter);
 
   // Health route
   app.get("/api/health", (_req: Request, res: Response) => {

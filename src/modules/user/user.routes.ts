@@ -4,7 +4,6 @@ import { TYPES } from "../../constants/types";
 import type { IUserController } from "./interfaces";
 import asyncHandler from "express-async-handler";
 import { requireAuth } from "../../shared/middlewares";
-
 import { validate } from "../../shared/middlewares";
 import { UpdateUserSchema } from "./dtos/update-user.dto";
 

@@ -24,6 +24,7 @@ export const ResponseMessages = {
     BAD_REQUEST: "Invalid request",
     UNAUTHORIZED: "Authentication required",
     CONFLICT: "Resource conflict detected",
+    FORBIDDEN: "Forbidden route",
   },
   USER: {
     FETCH_PROFILE_SUCCESS: "User profile retrieved successfully",
@@ -42,4 +43,5 @@ export const ErrorCodes = {
   CONFLICT: "CONFLICT",
   BAD_REQUEST: "BAD_REQUEST",
   INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
+  FORBIDDEN: "FORBIDDEN",
 } as const;

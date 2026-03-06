@@ -1,0 +1,6 @@
+import type { AuthRequest } from "../../../shared/interfaces/auth-request.interface";
+import type { Response } from "express";
+
+export interface IAdminController {
+  getAllUsers(req: AuthRequest, res: Response): Promise<void>;
+}

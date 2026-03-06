@@ -11,4 +11,8 @@ export const TYPES = {
   // Auth Module
   AuthService: Symbol.for("AuthService"),
   AuthController: Symbol.for("AuthController"),
+
+  // Admin Module
+  AdminService: Symbol.for("AdminService"),
+  AdminController: Symbol.for("AdminController"),
 };
