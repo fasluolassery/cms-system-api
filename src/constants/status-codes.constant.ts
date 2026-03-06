@@ -25,6 +25,14 @@ export const ResponseMessages = {
     UNAUTHORIZED: "Authentication required",
     CONFLICT: "Resource conflict detected",
   },
+  USER: {
+    FETCH_PROFILE_SUCCESS: "User profile retrieved successfully",
+    UPDATE_PROFILE_SUCCESS: "User profile updated successfully",
+    DELETE_SUCCESS: "User deleted successfully",
+
+    USER_NOT_FOUND: "User not found",
+    EMAIL_ALREADY_IN_USE: "Email already in use",
+  },
 } as const;
 
 export const ErrorCodes = {
