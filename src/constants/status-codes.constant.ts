@@ -1,6 +1,15 @@
 import { StatusCodes, ReasonPhrases } from "http-status-codes";
-
 export { StatusCodes, ReasonPhrases };
+
+export const ErrorCodes = {
+  VALIDATION: "VALIDATION_ERROR",
+  NOT_FOUND: "NOT_FOUND",
+  UNAUTHORIZED: "UNAUTHORIZED",
+  CONFLICT: "CONFLICT",
+  BAD_REQUEST: "BAD_REQUEST",
+  INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
+  FORBIDDEN: "FORBIDDEN",
+} as const;
 
 export const ResponseMessages = {
   AUTH: {
@@ -34,14 +43,11 @@ export const ResponseMessages = {
     USER_NOT_FOUND: "User not found",
     EMAIL_ALREADY_IN_USE: "Email already in use",
   },
-} as const;
-
-export const ErrorCodes = {
-  VALIDATION: "VALIDATION_ERROR",
-  NOT_FOUND: "NOT_FOUND",
-  UNAUTHORIZED: "UNAUTHORIZED",
-  CONFLICT: "CONFLICT",
-  BAD_REQUEST: "BAD_REQUEST",
-  INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
-  FORBIDDEN: "FORBIDDEN",
+  ADMIN: {
+    USERS_FETCHED_SUCCESS: "Users retrieved successfully",
+    USER_FETCHED_SUCCESS: "User retrieved successfully",
+    USER_BLOCKED_SUCCESS: "User blocked successfully",
+    USER_UNBLOCKED_SUCCESS: "User unblocked successfully",
+    USER_ROLE_UPDATED_SUCCESS: "User role updated successfully",
+  },
 } as const;

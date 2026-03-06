@@ -3,7 +3,8 @@ import asyncHandler from "express-async-handler";
 import type { IAdminController } from "./interfaces";
 import { TYPES } from "../../constants";
 import { container } from "../../config";
-import { requireAuth, requireRole } from "../../shared/middlewares";
+import { requireAuth, requireRole, validate } from "../../shared/middlewares";
+import { GetUserByIdParamsSchema } from "./dtos";
 
 const adminRouter = Router();
 const adminController = container.get<IAdminController>(TYPES.AdminController);
@@ -13,6 +14,14 @@ adminRouter.get(
   requireAuth,
   requireRole(["ADMIN", "SUPER_ADMIN"]),
   asyncHandler(adminController.getAllUsers.bind(adminController)),
+);
+
+adminRouter.get(
+  "/users/:id",
+  requireAuth,
+  requireRole(["ADMIN", "SUPER_ADMIN"]),
+  validate(GetUserByIdParamsSchema, "params"),
+  asyncHandler(adminController.getUserById.bind(adminController)),
 );
 
 export { adminRouter };

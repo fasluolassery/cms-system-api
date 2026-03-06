@@ -1,5 +1,5 @@
 import { inject, injectable } from "inversify";
-import { TYPES } from "../../constants";
+import { ResponseMessages, TYPES } from "../../constants";
 import { IAdminController, IAdminService } from "./interfaces";
 import { Response } from "express";
 import { AuthRequest } from "../../shared/interfaces/auth-request.interface";
@@ -11,6 +11,12 @@ export class AdminController implements IAdminController {
 
   async getAllUsers(_req: AuthRequest, res: Response): Promise<void> {
     const users = await this.adminService.getAllUsers();
-    sendSuccess(res, "Users retrieved successfully", users);
+    sendSuccess(res, ResponseMessages.ADMIN.USERS_FETCHED_SUCCESS, users);
+  }
+
+  async getUserById(req: AuthRequest, res: Response): Promise<void> {
+    const userId = req.params.id as string;
+    const user = await this.adminService.getUserById(userId);
+    sendSuccess(res, ResponseMessages.ADMIN.USER_FETCHED_SUCCESS, user);
   }
 }

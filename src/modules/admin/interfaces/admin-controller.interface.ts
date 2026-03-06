@@ -3,4 +3,5 @@ import type { Response } from "express";
 
 export interface IAdminController {
   getAllUsers(req: AuthRequest, res: Response): Promise<void>;
+  getUserById(req: AuthRequest, res: Response): Promise<void>;
 }
