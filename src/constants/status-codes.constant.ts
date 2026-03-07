@@ -53,6 +53,8 @@ export const ResponseMessages = {
     USER_FETCHED_SUCCESS: "User retrieved successfully",
     USER_BLOCKED_SUCCESS: "User blocked successfully",
     USER_UNBLOCKED_SUCCESS: "User unblocked successfully",
+    USER_DELETED_SUCCESS: "User deleted successfully",
+    USER_ROLE_ALREADY_ASSIGNED: "User already has this role",
     USER_ROLE_UPDATED_SUCCESS: "User role updated successfully",
   },
 } as const;

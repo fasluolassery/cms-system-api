@@ -4,7 +4,7 @@ import type { IAdminController } from "./interfaces";
 import { TYPES } from "../../constants";
 import { container } from "../../config";
 import { requireAuth, requireRole, validate } from "../../shared/middlewares";
-import { GetUserByIdParamsSchema } from "./dtos";
+import { GetUserByIdParamsSchema, updateUserRoleDto } from "./dtos";
 
 const adminRouter = Router();
 const adminController = container.get<IAdminController>(TYPES.AdminController);
@@ -38,6 +38,23 @@ adminRouter.patch(
   requireRole(["ADMIN", "SUPER_ADMIN"]),
   validate(GetUserByIdParamsSchema, "params"),
   asyncHandler(adminController.unblockUser.bind(adminController)),
+);
+
+adminRouter.delete(
+  "/users/:id",
+  requireAuth,
+  requireRole(["SUPER_ADMIN"]),
+  validate(GetUserByIdParamsSchema, "params"),
+  asyncHandler(adminController.deleteUser.bind(adminController)),
+);
+
+adminRouter.patch(
+  "/users/:id/role",
+  requireAuth,
+  requireRole(["SUPER_ADMIN"]),
+  validate(GetUserByIdParamsSchema, "params"),
+  validate(updateUserRoleDto),
+  asyncHandler(adminController.updateUserRole.bind(adminController)),
 );
 
 export { adminRouter };

@@ -1,10 +1,11 @@
 import { inject } from "inversify";
 import { IAdminService } from "./interfaces";
-import { ResponseMessages, TYPES } from "../../constants";
+import { ResponseMessages, ROLES, TYPES } from "../../constants";
 import { IUserRepository } from "../user/interfaces";
 import { UserDto } from "../user/dtos";
 import { mapToUserDto } from "../user/mappers/user.mapper";
 import { BadRequestError, ForbiddenError, NotFoundError } from "../../shared/errors";
+import { UpdateUserRoleDto } from "./dtos";
 
 export class AdminService implements IAdminService {
   constructor(@inject(TYPES.UserRepository) private userRepository: IUserRepository) {}
@@ -25,7 +26,7 @@ export class AdminService implements IAdminService {
     const user = await this.userRepository.findById(id);
     if (!user) throw new NotFoundError(ResponseMessages.USER.USER_NOT_FOUND);
 
-    if (user.role === "SUPER_ADMIN") {
+    if (user.role === ROLES.SUPER_ADMIN) {
       throw new ForbiddenError(ResponseMessages.USER.SUPER_ADMIN_PROTECTED);
     }
     if (user.isBlocked) throw new BadRequestError(ResponseMessages.USER.ALREADY_BLOCKED);
@@ -41,5 +42,28 @@ export class AdminService implements IAdminService {
 
     user.isBlocked = false;
     await this.userRepository.update(user.id, { isBlocked: false });
+  }
+
+  async deleteUser(id: string): Promise<void> {
+    const user = await this.userRepository.findById(id);
+    if (!user) throw new NotFoundError(ResponseMessages.USER.USER_NOT_FOUND);
+    if (user.role === ROLES.SUPER_ADMIN) {
+      throw new ForbiddenError(ResponseMessages.USER.SUPER_ADMIN_PROTECTED);
+    }
+    await this.userRepository.delete(user.id);
+  }
+
+  async updateUserRole(id: string, data: UpdateUserRoleDto): Promise<void> {
+    const user = await this.userRepository.findById(id);
+    if (!user) throw new NotFoundError(ResponseMessages.USER.USER_NOT_FOUND);
+    if (user.role === ROLES.SUPER_ADMIN) {
+      throw new ForbiddenError(ResponseMessages.USER.SUPER_ADMIN_PROTECTED);
+    }
+    if (user.role === data.role) {
+      throw new BadRequestError(ResponseMessages.ADMIN.USER_ROLE_ALREADY_ASSIGNED);
+    }
+
+    user.role = data.role;
+    await this.userRepository.update(user.id, { role: user.role });
   }
 }
