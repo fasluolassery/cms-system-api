@@ -84,4 +84,10 @@ export class AuthService implements IAuthService {
 
     return tokens;
   }
+
+  async getCurrentUser(userId: string): Promise<AuthUserDto> {
+    const user = await this.userRepository.findById(userId);
+    if (!user) throw new UnauthorizedError(ResponseMessages.AUTH.SESSION_INVALID);
+    return mapToAuthUserDto(user);
+  }
 }
