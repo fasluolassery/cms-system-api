@@ -24,4 +24,20 @@ adminRouter.get(
   asyncHandler(adminController.getUserById.bind(adminController)),
 );
 
+adminRouter.patch(
+  "/users/:id/block",
+  requireAuth,
+  requireRole(["ADMIN", "SUPER_ADMIN"]),
+  validate(GetUserByIdParamsSchema, "params"),
+  asyncHandler(adminController.blockUser.bind(adminController)),
+);
+
+adminRouter.patch(
+  "/users/:id/unblock",
+  requireAuth,
+  requireRole(["ADMIN", "SUPER_ADMIN"]),
+  validate(GetUserByIdParamsSchema, "params"),
+  asyncHandler(adminController.unblockUser.bind(adminController)),
+);
+
 export { adminRouter };

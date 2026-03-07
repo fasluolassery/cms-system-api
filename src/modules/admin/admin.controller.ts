@@ -19,4 +19,16 @@ export class AdminController implements IAdminController {
     const user = await this.adminService.getUserById(userId);
     sendSuccess(res, ResponseMessages.ADMIN.USER_FETCHED_SUCCESS, user);
   }
+
+  async blockUser(req: AuthRequest, res: Response): Promise<void> {
+    const userId = req.params.id as string;
+    await this.adminService.blockUser(userId);
+    sendSuccess(res, ResponseMessages.ADMIN.USER_BLOCKED_SUCCESS);
+  }
+
+  async unblockUser(req: AuthRequest, res: Response): Promise<void> {
+    const userId = req.params.id as string;
+    await this.adminService.unblockUser(userId);
+    sendSuccess(res, ResponseMessages.ADMIN.USER_UNBLOCKED_SUCCESS);
+  }
 }

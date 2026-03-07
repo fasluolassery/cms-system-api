@@ -42,6 +42,11 @@ export const ResponseMessages = {
 
     USER_NOT_FOUND: "User not found",
     EMAIL_ALREADY_IN_USE: "Email already in use",
+
+    ALREADY_BLOCKED: "User is already blocked",
+    ALREADY_UNBLOCKED: "User is already active",
+    CANNOT_BLOCK_SELF: "You cannot block your own account",
+    SUPER_ADMIN_PROTECTED: "Super admin account cannot be modified",
   },
   ADMIN: {
     USERS_FETCHED_SUCCESS: "Users retrieved successfully",
