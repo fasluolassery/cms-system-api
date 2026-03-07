@@ -2,6 +2,7 @@ import { type Request, type Response, type NextFunction } from "express";
 import { AppError } from "../errors/app.error";
 import { StatusCodes, ResponseMessages, ErrorCodes } from "../../constants/status-codes.constant";
 import { ValidationError } from "../errors/validation.error";
+import { logger } from "../logger/logger";
 
 interface ErrorResponse {
   success: false;
@@ -40,14 +41,14 @@ export const errorHandlerMiddleware = (
   };
 
   // Structured logging
-  console.error({
+  logger.error({
     level: "error",
     statusCode,
     errorCode,
     message,
     method: req.method,
     path: req.originalUrl,
-    ip: req.ip,
+    // ip: req.ip,
     // ...(env.NODE_ENV === "development" && err instanceof Error ? { stack: err.stack } : {}),
   });
 

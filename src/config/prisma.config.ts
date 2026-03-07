@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { logger } from "../shared/logger/logger";
 
 const prisma = new PrismaClient({
   log: ["error", "warn"],
@@ -7,9 +8,9 @@ const prisma = new PrismaClient({
 const connectDB = async (): Promise<void> => {
   try {
     await prisma.$connect();
-    console.warn("DB Connected via Prisma");
+    logger.info("DB Connected via Prisma");
   } catch (err) {
-    console.error("Database connection error: ", err);
+    logger.error(err, "Database connection error: ");
     process.exit(1);
   }
 };
