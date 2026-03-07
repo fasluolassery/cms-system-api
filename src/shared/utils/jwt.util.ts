@@ -1,11 +1,12 @@
 import jwt from "jsonwebtoken";
 import { env } from "../../config/env.config";
 import type { StringValue } from "ms";
+import type { Role } from "../../constants";
 
 export interface TokenPayload {
   id: string;
   email: string;
-  role: string;
+  role: Role;
 }
 
 export interface Tokens {

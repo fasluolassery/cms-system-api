@@ -1,20 +1,21 @@
-import express, { type Application, type Request, type Response } from "express";
+import express, { type Application } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { authRouter } from "./modules/auth/auth.routes";
 import { errorHandlerMiddleware, notFoundHandler } from "./shared/middlewares";
-import { userRouter } from "./modules/user/user.router";
+import { userRouter } from "./modules/user/user.routes";
+import { adminRouter } from "./modules/admin/admin.routes";
 
 export const createApp = (): Application => {
   const app = express();
 
-  // Security headers
+  //! Security headers: enable later
   // app.use(helmet());
 
-  // Logging
+  //! Logging: add in prod if need
   // app.use(pinoHttp({ logger }));
 
-  // CORS configuration
+  //! CORS configuration: move to env
   app.use(
     cors({
       origin: true,
@@ -29,18 +30,10 @@ export const createApp = (): Application => {
   // Cookies
   app.use(cookieParser());
 
-  // Modular Routes
+  // Routes
   app.use("/api/auth", authRouter);
   app.use("/api/users", userRouter);
-
-  // Health route
-  app.get("/api/health", (_req: Request, res: Response) => {
-    res.status(200).json({
-      status: "ok",
-      uptime: process.uptime(),
-      timestamp: new Date().toISOString(),
-    });
-  });
+  app.use("/api/admin", adminRouter);
 
   // 404 handler
   app.use(notFoundHandler);

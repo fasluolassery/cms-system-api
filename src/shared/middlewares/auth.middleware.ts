@@ -2,7 +2,6 @@ import type { Response, NextFunction } from "express";
 import { UnauthorizedError } from "../errors";
 import { verifyAccessToken } from "../utils/jwt.util";
 import type { AuthRequest } from "../interfaces/auth-request.interface";
-import { logger } from "../logger/logger";
 
 export const requireAuth = (req: AuthRequest, _res: Response, next: NextFunction) => {
   try {
@@ -22,12 +21,7 @@ export const requireAuth = (req: AuthRequest, _res: Response, next: NextFunction
       const payload = verifyAccessToken(token);
       req.user = payload;
       next();
-    } catch (error) {
-      if (error instanceof Error) {
-        logger.error({ err: error }, "Token verification failed");
-      } else {
-        logger.error({ error }, "Token verification failed");
-      }
+    } catch {
       throw new UnauthorizedError("Invalid or expired token");
     }
   } catch (error) {

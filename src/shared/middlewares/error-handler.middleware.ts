@@ -1,6 +1,5 @@
 import { type Request, type Response, type NextFunction } from "express";
 import { AppError } from "../errors/app.error";
-import { env } from "../../config/env.config";
 import { StatusCodes, ResponseMessages, ErrorCodes } from "../../constants/status-codes.constant";
 import { ValidationError } from "../errors/validation.error";
 
@@ -49,7 +48,7 @@ export const errorHandlerMiddleware = (
     method: req.method,
     path: req.originalUrl,
     ip: req.ip,
-    ...(env.NODE_ENV === "development" && err instanceof Error ? { stack: err.stack } : {}),
+    // ...(env.NODE_ENV === "development" && err instanceof Error ? { stack: err.stack } : {}),
   });
 
   res.status(statusCode).json(response);
