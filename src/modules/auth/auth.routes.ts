@@ -5,6 +5,7 @@ import type { IAuthController } from "./interfaces/auth-controller.interface";
 import asyncHandler from "express-async-handler";
 import { validate } from "../../shared/middlewares/validation.middleware";
 import { LoginSchema, RegisterSchema } from "./dtos";
+import { requireAuth } from "../../shared/middlewares";
 
 const authRouter = Router();
 const authController = container.get<IAuthController>(TYPES.AuthController);
@@ -23,7 +24,11 @@ authRouter.post(
 
 authRouter.post("/refresh-token", asyncHandler(authController.refreshToken.bind(authController)));
 
-authRouter.get("/me", asyncHandler(authController.getCurrentUser.bind(authController)));
+authRouter.get(
+  "/me",
+  requireAuth,
+  asyncHandler(authController.getCurrentUser.bind(authController)),
+);
 
 authRouter.post("/logout", asyncHandler(authController.logout.bind(authController)));
 

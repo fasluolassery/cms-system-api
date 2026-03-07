@@ -26,6 +26,10 @@ export const ResponseMessages = {
     REFRESH_TOKEN_REQUIRED: "Refresh token is required",
     INVALID_REFRESH_TOKEN: "Invalid or expired refresh token",
     SESSION_INVALID: "Session is no longer valid. Please login again",
+
+    MISSING_AUTH_HEADER: "Authorization header is missing or malformed",
+    ACCESS_TOKEN_REQUIRED: "Access token is required",
+    INVALID_ACCESS_TOKEN: "Invalid or expired access token",
   },
   GENERIC: {
     SUCCESS: "Operation completed successfully",
@@ -36,6 +40,7 @@ export const ResponseMessages = {
     UNAUTHORIZED: "Authentication required",
     CONFLICT: "Resource conflict detected",
     FORBIDDEN: "Forbidden route",
+    PERMISSION_DENIED: "You do not have permission to perform this action",
   },
   USER: {
     FETCH_PROFILE_SUCCESS: "User profile retrieved successfully",

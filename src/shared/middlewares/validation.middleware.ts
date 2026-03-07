@@ -2,6 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import type { ZodSchema } from "zod";
 import { ZodError } from "zod";
 import { ValidationError } from "../errors/validation.error";
+import { ResponseMessages } from "../../constants";
 
 type RequestSource = "body" | "params" | "query";
 /**
@@ -18,7 +19,8 @@ export const validate = (schema: ZodSchema, source: RequestSource = "body") => {
       next();
     } catch (error) {
       if (error instanceof ZodError) {
-        const firstErrorMessage = error.issues[0]?.message || "Validation failed";
+        const firstErrorMessage =
+          error.issues[0]?.message || ResponseMessages.GENERIC.VALIDATION_FAILED;
 
         const details = error.issues.map((issue) => ({
           field: issue.path.join("."),
