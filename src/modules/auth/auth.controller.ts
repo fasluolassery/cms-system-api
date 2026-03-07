@@ -6,6 +6,7 @@ import { StatusCodes, ResponseMessages } from "../../constants/status-codes.cons
 import { cookieOptions } from "../../config/cookie.config";
 import { LoginDto, RegisterDto } from "./dtos";
 import { IAuthController, IAuthService } from "./interfaces";
+import { AuthRequest } from "../../shared/interfaces/auth-request.interface";
 
 @injectable()
 export class AuthController implements IAuthController {
@@ -30,5 +31,15 @@ export class AuthController implements IAuthController {
 
     res.cookie("refreshToken", newRefreshToken, cookieOptions);
     sendSuccess(res, ResponseMessages.AUTH.TOKEN_REFRESH_SUCCESS, { accessToken }, StatusCodes.OK);
+  }
+
+  async getCurrentUser(req: AuthRequest, res: Response): Promise<void> {
+    const user = await this.authService.getCurrentUser(req.user!.id);
+    sendSuccess(res, ResponseMessages.AUTH.FETCH_USER_SUCCESS, user, StatusCodes.OK);
+  }
+
+  logout(_req: Request, res: Response): void {
+    res.clearCookie("refreshToken", cookieOptions);
+    sendSuccess(res, ResponseMessages.AUTH.LOGOUT_SUCCESS, null, StatusCodes.OK);
   }
 }

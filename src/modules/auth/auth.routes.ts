@@ -23,4 +23,8 @@ authRouter.post(
 
 authRouter.post("/refresh-token", asyncHandler(authController.refreshToken.bind(authController)));
 
+authRouter.get("/me", asyncHandler(authController.getCurrentUser.bind(authController)));
+
+authRouter.post("/logout", asyncHandler(authController.logout.bind(authController)));
+
 export { authRouter };

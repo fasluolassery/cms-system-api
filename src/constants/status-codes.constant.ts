@@ -16,6 +16,8 @@ export const ResponseMessages = {
     REGISTER_SUCCESS: "User registered successfully",
     LOGIN_SUCCESS: "Login successful",
     TOKEN_REFRESH_SUCCESS: "Access token refreshed successfully",
+    FETCH_USER_SUCCESS: "User fetched successfully",
+    LOGOUT_SUCCESS: "Logged out successfully",
 
     USER_ALREADY_EXISTS: "A user with this email already exists",
     INVALID_CREDENTIALS: "Invalid email or password",
