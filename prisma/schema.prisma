@@ -25,3 +25,31 @@ model User {
 
   @@map("users")
 }
+
+enum PageStatus { 
+  Draft
+  Review
+  Published 
+  Archived
+  }
+
+model Page {
+  id                  String     @id @default(uuid())
+  slug                String     @unique
+  title               String
+  description         String?
+  status              PageStatus @default(Draft)
+  template            String     @default("default")
+  isHomepage          Boolean    @default(false) @map("is_homepage")
+  parentId            String?    @map("parent_id")
+  parent              Page?      @relation("PageHierarchy", fields: [parentId], references: [id])
+  children            Page[]     @relation("PageHierarchy")
+  publishedAt         DateTime?  @map("published_at")
+  scheduledPublishAt  DateTime?  @map("scheduled_publish_at")
+  createdBy           String     @map("created_by")
+  updatedBy           String?    @map("updated_by")
+  createdAt           DateTime   @default(now()) @map("created_at")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+
+  @@map("pages")
+}
