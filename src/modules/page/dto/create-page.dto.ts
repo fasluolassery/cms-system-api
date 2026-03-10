@@ -3,7 +3,7 @@ import { PageStatus } from "@prisma/client";
 
 export const createPageSchema = z.object({
   slug: z
-    .string()
+    .string({ message: "Slug is required" })
     .trim()
     .toLowerCase()
     .min(3, { message: "Slug must be at least 3 characters long" })
@@ -12,12 +12,12 @@ export const createPageSchema = z.object({
       message: "Slug can only contain lowercase letters, numbers, and hyphens",
     }),
   title: z
-    .string()
+    .string({ message: "Title is required" })
     .trim()
     .min(3, { message: "Title must be at least 3 characters long" })
     .max(255, { message: "Title cannot exceed 255 characters" }),
   description: z
-    .string()
+    .string({ message: "Description must be a string" })
     .trim()
     .max(2000, { message: "Description cannot exceed 2000 characters" })
     .optional(),

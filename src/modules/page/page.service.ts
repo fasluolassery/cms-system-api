@@ -118,7 +118,7 @@ export class PageService implements IpageService {
       dataToUpdate.scheduledPublishAt = null;
     }
 
-      return await this.pageRepository.updatePage(pageId, dataToUpdate);
+    return await this.pageRepository.updatePage(pageId, dataToUpdate);
   }
 
   async deletePage(pageId: string): Promise<void> {
@@ -126,6 +126,6 @@ export class PageService implements IpageService {
     if (!existingPage) {
       throw new NotFoundError(ResponseMessages.PAGE.NOT_FOUND);
     }
-    return await this.pageRepository.deletePage(pageId);
+    await this.pageRepository.deletePage(pageId);
   }
 }

@@ -6,7 +6,7 @@ export const GetPageByIdParamsSchema = z.object({
 
 export const GetPageBySlugParamsSchema = z.object({
   slug: z
-    .string()
+    .string({ message: "Invalid slug format" })
     .trim()
     .min(3, { message: "Slug must be at least 3 characters long" })
     .max(100, { message: "Slug cannot exceed 100 characters" })

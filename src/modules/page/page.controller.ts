@@ -46,6 +46,6 @@ export class PageController implements IPageController {
   async deletePage(req: AuthRequest, res: Response): Promise<void> {
     const pageId = req.params.pageId;
     await this.pageService.deletePage(pageId as string);
-    sendSuccess(res, ResponseMessages.PAGE.PAGE_DELETED_SUCCESS, null, StatusCodes.NO_CONTENT);
+    sendSuccess(res, ResponseMessages.PAGE.PAGE_DELETED_SUCCESS, null, StatusCodes.OK);
   }
 }
