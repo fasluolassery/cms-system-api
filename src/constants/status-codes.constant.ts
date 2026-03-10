@@ -81,4 +81,12 @@ export const ResponseMessages = {
     SECTION_NOT_FOUND: "Page section not found",
     INVALID_SECTION_ORDER: "Invalid section order for the specified page",
   },
+  HERO_BANNER: {
+    BANNER_CREATED_SUCCESS: "Hero banner created successfully",
+    BANNER_FETCHED_SUCCESS: "Hero banner retrieved successfully",
+    BANNER_UPDATED_SUCCESS: "Hero banner updated successfully",
+    BANNER_DELETED_SUCCESS: "Hero banner deleted successfully",
+    BANNER_NOT_FOUND: "Hero banner not found",
+    ALREADY_EXISTS: "A hero banner already exists for this page section",
+  },
 } as const;

@@ -19,6 +19,9 @@ import { PageController } from "../modules/page/page.controller";
 import { PageSectionRepository } from "../modules/page-section/page-section.repository";
 import { PageSectionService } from "../modules/page-section/page-section.service";
 import { PageSectionController } from "../modules/page-section/page-section.controller";
+import { HeroBannerRepository } from "../modules/hero-banner/hero-banner.repository";
+import { HeroBannerService } from "../modules/hero-banner/hero-banner.service";
+import { HeroBannerController } from "../modules/hero-banner/hero-banner.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -28,6 +31,11 @@ import type {
   IPageSectionRepository,
   IPageSectionService,
 } from "../modules/page-section/interfaces";
+import type {
+  IHeroBannerController,
+  IHeroBannerRepository,
+  IHeroBannerService,
+} from "../modules/hero-banner/interfaces";
 
 const container = new Container();
 
@@ -57,5 +65,10 @@ container.bind<IPageController>(TYPES.PageController).to(PageController);
 container.bind<IPageSectionRepository>(TYPES.PageSectionRepository).to(PageSectionRepository);
 container.bind<IPageSectionService>(TYPES.PageSectionService).to(PageSectionService);
 container.bind<IPageSectionController>(TYPES.PageSectionController).to(PageSectionController);
+
+// HeroBanner Module
+container.bind<IHeroBannerRepository>(TYPES.HeroBannerRepository).to(HeroBannerRepository);
+container.bind<IHeroBannerService>(TYPES.HeroBannerService).to(HeroBannerService);
+container.bind<IHeroBannerController>(TYPES.HeroBannerController).to(HeroBannerController);
 
 export { container };

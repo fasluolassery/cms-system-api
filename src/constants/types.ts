@@ -25,4 +25,9 @@ export const TYPES = {
   PageSectionRepository: Symbol.for("PageSectionRepository"),
   PageSectionService: Symbol.for("PageSectionService"),
   PageSectionController: Symbol.for("PageSectionController"),
+
+  // HeroBanner Module
+  HeroBannerRepository: Symbol.for("HeroBannerRepository"),
+  HeroBannerService: Symbol.for("HeroBannerService"),
+  HeroBannerController: Symbol.for("HeroBannerController"),
 };
