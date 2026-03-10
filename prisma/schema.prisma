@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url = env("DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
 
 enum Role {
@@ -26,27 +26,59 @@ model User {
   @@map("users")
 }
 
-enum PageStatus { 
+enum PageStatus {
   Draft
   Review
-  Published 
+  Published
   Archived
-  }
+}
+
+enum PageSectionType {
+  HeroBanner
+  FeaturedCategories
+  PromoBanner
+  ContentBlock
+  CtaSection
+  Testimonial
+  Faq
+  Custom
+}
 
 model Page {
-  id                  String     @id @default(uuid())
-  slug                String     @unique
-  title               String
-  description         String?
-  status              PageStatus @default(Draft)
-  template            String     @default("default")
-  isHomepage          Boolean    @default(false) @map("is_homepage")
-  publishedAt         DateTime?  @map("published_at")
-  scheduledPublishAt  DateTime?  @map("scheduled_publish_at")
-  createdBy           String     @map("created_by")
-  updatedBy           String?    @map("updated_by")
-  createdAt           DateTime   @default(now()) @map("created_at")
-  updatedAt           DateTime   @updatedAt @map("updated_at")
+  id                 String        @id @default(uuid())
+  slug               String        @unique
+  title              String
+  description        String?
+  status             PageStatus    @default(Draft)
+  template           String        @default("default")
+  isHomepage         Boolean       @default(false) @map("is_homepage")
+  publishedAt        DateTime?     @map("published_at")
+  scheduledPublishAt DateTime?     @map("scheduled_publish_at")
+  createdBy          String        @map("created_by")
+  updatedBy          String?       @map("updated_by")
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  pageSections       PageSection[]
 
   @@map("pages")
+}
+
+model PageSection {
+  id        String          @id @default(uuid())
+  pageId    String          @map("page_id")
+  type      PageSectionType @default(Custom) @map("section_type")
+  sortOrder Int             @map("sort_order")
+  isActive  Boolean         @default(true) @map("is_active")
+  data      Json            @default("{}") @map("data")
+  createdBy String          @map("created_by")
+  updatedBy String?         @map("updated_by")
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @updatedAt @map("updated_at")
+
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, sortOrder], map: "uq_page_sections_page_id_sort_order")
+  @@index([pageId, sortOrder], map: "idx_page_sections_page_id_sort_order")
+  @@index([pageId, type], map: "idx_page_sections_page_id_type")
+  @@map("page_sections")
 }
