@@ -15,4 +15,9 @@ export const TYPES = {
   // Admin Module
   AdminService: Symbol.for("AdminService"),
   AdminController: Symbol.for("AdminController"),
+
+  // Page Module
+  PageRepository: Symbol.for("PageRepository"),
+  PageService: Symbol.for("PageService"),
+  PageController: Symbol.for("PageController"),
 };

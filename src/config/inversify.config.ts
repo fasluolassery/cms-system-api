@@ -13,9 +13,13 @@ import { AuthService } from "../modules/auth/auth.service";
 import { AuthController } from "../modules/auth/auth.controller";
 import { AdminController } from "../modules/admin/admin.controller";
 import { AdminService } from "../modules/admin/admin.service";
+import { PageRepository } from "../modules/page/page.repository";
+import { PageService } from "../modules/page/page.service";
+import { PageController } from "../modules/page/page.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
+import type { IPageController, IpageService } from "../modules/page/interfaces";
 
 const container = new Container();
 
@@ -35,5 +39,10 @@ container.bind<IAuthController>(TYPES.AuthController).to(AuthController);
 // Admin Module
 container.bind<IAdminController>(TYPES.AdminController).to(AdminController);
 container.bind<IAdminService>(TYPES.AdminService).to(AdminService);
+
+// Page Module
+container.bind<PageRepository>(TYPES.PageRepository).to(PageRepository);
+container.bind<IpageService>(TYPES.PageService).to(PageService);
+container.bind<IPageController>(TYPES.PageController).to(PageController);
 
 export { container };

@@ -18,15 +18,12 @@ export const ResponseMessages = {
     TOKEN_REFRESH_SUCCESS: "Access token refreshed successfully",
     FETCH_USER_SUCCESS: "User fetched successfully",
     LOGOUT_SUCCESS: "Logged out successfully",
-
     USER_ALREADY_EXISTS: "A user with this email already exists",
     INVALID_CREDENTIALS: "Invalid email or password",
     ACCOUNT_BLOCKED: "Your account has been blocked. Please contact support.",
-
     REFRESH_TOKEN_REQUIRED: "Refresh token is required",
     INVALID_REFRESH_TOKEN: "Invalid or expired refresh token",
     SESSION_INVALID: "Session is no longer valid. Please login again",
-
     MISSING_AUTH_HEADER: "Authorization header is missing or malformed",
     ACCESS_TOKEN_REQUIRED: "Access token is required",
     INVALID_ACCESS_TOKEN: "Invalid or expired access token",
@@ -46,10 +43,8 @@ export const ResponseMessages = {
     FETCH_PROFILE_SUCCESS: "User profile retrieved successfully",
     UPDATE_PROFILE_SUCCESS: "User profile updated successfully",
     DELETE_SUCCESS: "User deleted successfully",
-
     USER_NOT_FOUND: "User not found",
     EMAIL_ALREADY_IN_USE: "Email already in use",
-
     ALREADY_BLOCKED: "User is already blocked",
     ALREADY_UNBLOCKED: "User is already active",
     CANNOT_BLOCK_SELF: "You cannot block your own account",
@@ -63,5 +58,14 @@ export const ResponseMessages = {
     USER_DELETED_SUCCESS: "User deleted successfully",
     USER_ROLE_ALREADY_ASSIGNED: "User already has this role",
     USER_ROLE_UPDATED_SUCCESS: "User role updated successfully",
+  },
+  PAGE: {
+    SLUG_ALREADY_EXISTS: "A page with this slug already exists",
+    PAGE_CREATED_SUCCESS: "Page created successfully",
+    PAGE_FETCHED_SUCCESS: "Page fetched successfully",
+    PAGES_FETCHED_SUCCESS: "Pages retrieved successfully",
+    NOT_FOUND: "Page not found",
+    PAGE_UPDATED_SUCCESS: "Page updated successfully",
+    PAGE_DELETED_SUCCESS: "Page deleted successfully",
   },
 } as const;
