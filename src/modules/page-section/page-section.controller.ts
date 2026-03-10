@@ -22,19 +22,31 @@ export class PageSectionController implements IPageSectionController {
       req.body as CreatePageSectionDto,
       req.user!.id,
     );
-    sendSuccess(res, ResponseMessages.GENERIC.SUCCESS, result, StatusCodes.CREATED);
+
+    sendSuccess(
+      res,
+      ResponseMessages.PAGE_SECTION.SECTION_CREATED_SUCCESS,
+      result,
+      StatusCodes.CREATED,
+    );
   }
 
   async getSectionsByPage(req: AuthRequest, res: Response): Promise<void> {
     const pageId = req.params.pageId as string;
     const result = await this.sectionService.getSectionsByPage(pageId);
-    sendSuccess(res, ResponseMessages.GENERIC.SUCCESS, result, StatusCodes.OK);
+
+    sendSuccess(
+      res,
+      ResponseMessages.PAGE_SECTION.SECTIONS_FETCHED_SUCCESS,
+      result,
+      StatusCodes.OK,
+    );
   }
 
   async getSectionById(req: AuthRequest, res: Response): Promise<void> {
     const sectionId = req.params.sectionId as string;
     const result = await this.sectionService.getSectionById(sectionId);
-    sendSuccess(res, ResponseMessages.GENERIC.SUCCESS, result, StatusCodes.OK);
+    sendSuccess(res, ResponseMessages.PAGE_SECTION.SECTION_FETCHED_SUCCESS, result, StatusCodes.OK);
   }
 
   async updateSection(req: AuthRequest, res: Response): Promise<void> {
@@ -44,12 +56,12 @@ export class PageSectionController implements IPageSectionController {
       req.body as UpdatePageSectionDto,
       req.user!.id,
     );
-    sendSuccess(res, ResponseMessages.GENERIC.SUCCESS, result, StatusCodes.OK);
+    sendSuccess(res, ResponseMessages.PAGE_SECTION.SECTION_UPDATED_SUCCESS, result, StatusCodes.OK);
   }
 
   async deleteSection(req: AuthRequest, res: Response): Promise<void> {
     const sectionId = req.params.sectionId as string;
     await this.sectionService.deleteSection(sectionId);
-    sendSuccess(res, ResponseMessages.GENERIC.SUCCESS, null, StatusCodes.OK);
+    sendSuccess(res, ResponseMessages.PAGE_SECTION.SECTION_DELETED_SUCCESS, null, StatusCodes.OK);
   }
 }

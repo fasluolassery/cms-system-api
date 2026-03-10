@@ -31,7 +31,7 @@ export class PageSectionService implements IPageSectionService {
     // Ensure sortOrder is unique within the page
     const existingSections = await this.sectionRepository.findByPageId(pageId);
     if (existingSections.some((s) => s.sortOrder === data.sortOrder)) {
-      throw new BadRequestError("A section with this sortOrder already exists for this page");
+      throw new BadRequestError(ResponseMessages.PAGE_SECTION.INVALID_SECTION_ORDER);
     }
 
     const createData: Prisma.PageSectionCreateInput = {
@@ -58,7 +58,7 @@ export class PageSectionService implements IPageSectionService {
   async getSectionById(sectionId: string): Promise<PageSection> {
     const section = await this.sectionRepository.findById(sectionId);
     if (!section) {
-      throw new NotFoundError("Page section not found");
+      throw new NotFoundError(ResponseMessages.PAGE_SECTION.SECTION_NOT_FOUND);
     }
     return section;
   }
@@ -70,7 +70,7 @@ export class PageSectionService implements IPageSectionService {
   ): Promise<PageSection> {
     const existing = await this.sectionRepository.findById(sectionId);
     if (!existing) {
-      throw new NotFoundError("Page section not found");
+      throw new NotFoundError(ResponseMessages.PAGE_SECTION.SECTION_NOT_FOUND);
     }
 
     const updateData: Prisma.PageSectionUpdateInput = {};
@@ -78,7 +78,7 @@ export class PageSectionService implements IPageSectionService {
     if (data.sortOrder !== undefined) {
       const siblings = await this.sectionRepository.findByPageId(existing.pageId);
       if (siblings.some((s) => s.id !== sectionId && s.sortOrder === data.sortOrder)) {
-        throw new BadRequestError("A section with this sortOrder already exists for this page");
+        throw new BadRequestError(ResponseMessages.PAGE_SECTION.INVALID_SECTION_ORDER);
       }
       updateData.sortOrder = data.sortOrder;
     }
@@ -94,7 +94,7 @@ export class PageSectionService implements IPageSectionService {
   async deleteSection(sectionId: string): Promise<void> {
     const existing = await this.sectionRepository.findById(sectionId);
     if (!existing) {
-      throw new NotFoundError("Page section not found");
+      throw new NotFoundError(ResponseMessages.PAGE_SECTION.SECTION_NOT_FOUND);
     }
     await this.sectionRepository.delete(sectionId);
   }
