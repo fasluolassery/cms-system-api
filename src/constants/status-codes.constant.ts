@@ -64,8 +64,21 @@ export const ResponseMessages = {
     PAGE_CREATED_SUCCESS: "Page created successfully",
     PAGE_FETCHED_SUCCESS: "Page fetched successfully",
     PAGES_FETCHED_SUCCESS: "Pages retrieved successfully",
-    NOT_FOUND: "Page not found",
     PAGE_UPDATED_SUCCESS: "Page updated successfully",
     PAGE_DELETED_SUCCESS: "Page deleted successfully",
+    NOT_FOUND: "Page not found",
+    ONLY_ONE_HOMEPAGE_ALLOWED: "Only one homepage page is allowed in the system",
+    SCHEDULE_DATE_MUST_BE_FUTURE: "Scheduled publish date must be set to a future date",
+    SCHEDULE_NOT_ALLOWED_FOR_PUBLISHED:
+      "Scheduled publish date cannot be set for an already published page",
+  },
+  PAGE_SECTION: {
+    SECTION_CREATED_SUCCESS: "Page section created successfully",
+    SECTIONS_FETCHED_SUCCESS: "Page sections retrieved successfully",
+    SECTION_FETCHED_SUCCESS: "Page section retrieved successfully",
+    SECTION_UPDATED_SUCCESS: "Page section updated successfully",
+    SECTION_DELETED_SUCCESS: "Page section deleted successfully",
+    SECTION_NOT_FOUND: "Page section not found",
+    INVALID_SECTION_ORDER: "Invalid section order for the specified page",
   },
 } as const;

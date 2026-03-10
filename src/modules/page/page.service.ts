@@ -17,7 +17,7 @@ export class PageService implements IpageService {
     if (data.isHomepage) {
       const existingHomepage = await this.pageRepository.getAllPages({ isHomepage: true });
       if (existingHomepage.length > 0) {
-        throw new ConflictError("Only one homepage is allowed");
+        throw new ConflictError(ResponseMessages.PAGE.ONLY_ONE_HOMEPAGE_ALLOWED);
       }
     }
 
@@ -81,7 +81,7 @@ export class PageService implements IpageService {
       const existingHomepage = await this.pageRepository.getAllPages({ isHomepage: true });
       const otherHomepage = existingHomepage.find((p) => p.id !== pageId);
       if (otherHomepage) {
-        throw new ConflictError("Only one homepage is allowed");
+        throw new ConflictError(ResponseMessages.PAGE.ONLY_ONE_HOMEPAGE_ALLOWED);
       }
     }
 
@@ -89,12 +89,10 @@ export class PageService implements IpageService {
     if (updateData.scheduledPublishAt) {
       const now = new Date();
       if (updateData.scheduledPublishAt.getTime() <= now.getTime()) {
-        throw new BadRequestError("Scheduled publish date must be in the future");
+        throw new BadRequestError(ResponseMessages.PAGE.SCHEDULE_DATE_MUST_BE_FUTURE);
       }
       if (updateData.status === PageStatus.Published) {
-        throw new BadRequestError(
-          "Cannot set a scheduled publish date for an already published page",
-        );
+        throw new BadRequestError(ResponseMessages.PAGE.SCHEDULE_NOT_ALLOWED_FOR_PUBLISHED);
       }
     }
 
