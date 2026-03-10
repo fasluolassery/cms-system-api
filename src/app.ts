@@ -5,6 +5,7 @@ import { errorHandlerMiddleware, notFoundHandler } from "./shared/middlewares";
 import { userRouter } from "./modules/user/user.routes";
 import { adminRouter } from "./modules/admin/admin.routes";
 import { corsMiddleware } from "./config/cors.config";
+import { pageRouter } from "./modules/page/page.routes";
 
 export const createApp = (): Application => {
   const app = express();
@@ -29,6 +30,7 @@ export const createApp = (): Application => {
   app.use("/api/auth", authRouter);
   app.use("/api/users", userRouter);
   app.use("/api/admin", adminRouter);
+  app.use("/api/pages", pageRouter);
 
   // 404 handler
   app.use(notFoundHandler);
