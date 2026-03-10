@@ -20,4 +20,9 @@ export const TYPES = {
   PageRepository: Symbol.for("PageRepository"),
   PageService: Symbol.for("PageService"),
   PageController: Symbol.for("PageController"),
+
+  // PageSection Module
+  PageSectionRepository: Symbol.for("PageSectionRepository"),
+  PageSectionService: Symbol.for("PageSectionService"),
+  PageSectionController: Symbol.for("PageSectionController"),
 };

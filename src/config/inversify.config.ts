@@ -16,10 +16,18 @@ import { AdminService } from "../modules/admin/admin.service";
 import { PageRepository } from "../modules/page/page.repository";
 import { PageService } from "../modules/page/page.service";
 import { PageController } from "../modules/page/page.controller";
+import { PageSectionRepository } from "../modules/page-section/page-section.repository";
+import { PageSectionService } from "../modules/page-section/page-section.service";
+import { PageSectionController } from "../modules/page-section/page-section.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
 import type { IPageController, IpageService } from "../modules/page/interfaces";
+import type {
+  IPageSectionController,
+  IPageSectionRepository,
+  IPageSectionService,
+} from "../modules/page-section/interfaces";
 
 const container = new Container();
 
@@ -44,5 +52,10 @@ container.bind<IAdminService>(TYPES.AdminService).to(AdminService);
 container.bind<PageRepository>(TYPES.PageRepository).to(PageRepository);
 container.bind<IpageService>(TYPES.PageService).to(PageService);
 container.bind<IPageController>(TYPES.PageController).to(PageController);
+
+// PageSection Module
+container.bind<IPageSectionRepository>(TYPES.PageSectionRepository).to(PageSectionRepository);
+container.bind<IPageSectionService>(TYPES.PageSectionService).to(PageSectionService);
+container.bind<IPageSectionController>(TYPES.PageSectionController).to(PageSectionController);
 
 export { container };
