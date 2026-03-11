@@ -64,16 +64,17 @@ model Page {
 }
 
 model PageSection {
-  id        String          @id @default(uuid())
-  pageId    String          @map("page_id")
-  type      PageSectionType @default(Custom) @map("section_type")
-  sortOrder Int             @map("sort_order")
-  isActive  Boolean         @default(true) @map("is_active")
-  data      Json            @default("{}") @map("data")
-  createdBy String          @map("created_by")
-  updatedBy String?         @map("updated_by")
-  createdAt DateTime        @default(now()) @map("created_at")
-  updatedAt DateTime        @updatedAt @map("updated_at")
+  id         String          @id @default(uuid())
+  pageId     String          @map("page_id")
+  type       PageSectionType @default(Custom) @map("section_type")
+  sortOrder  Int             @map("sort_order")
+  isActive   Boolean         @default(true) @map("is_active")
+  data       Json            @default("{}") @map("data")
+  createdBy  String          @map("created_by")
+  updatedBy  String?         @map("updated_by")
+  createdAt  DateTime        @default(now()) @map("created_at")
+  updatedAt  DateTime        @updatedAt @map("updated_at")
+  heroBanner HeroBanner?
 
   page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
 
@@ -81,4 +82,24 @@ model PageSection {
   @@index([pageId, sortOrder], map: "idx_page_sections_page_id_sort_order")
   @@index([pageId, type], map: "idx_page_sections_page_id_type")
   @@map("page_sections")
+}
+
+model HeroBanner {
+  id            String   @id @default(uuid())
+  pageSectionId String   @unique @map("page_section_id")
+  title         String
+  subtitle      String?
+  desktopImage  String   @map("desktop_image_url")
+  mobileImage   String?  @map("mobile_image_url")
+  buttonText    String?  @map("button_text")
+  buttonUrl     String?  @map("button_url")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdBy     String   @map("created_by")
+  updatedBy     String?  @map("updated_by")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+
+  @@map("hero_banners")
 }
