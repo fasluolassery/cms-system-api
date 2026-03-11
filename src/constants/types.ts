@@ -30,4 +30,9 @@ export const TYPES = {
   HeroBannerRepository: Symbol.for("HeroBannerRepository"),
   HeroBannerService: Symbol.for("HeroBannerService"),
   HeroBannerController: Symbol.for("HeroBannerController"),
+
+  // FeaturedCategories Module
+  FeaturedCategoriesRepository: Symbol.for("FeaturedCategoriesRepository"),
+  FeaturedCategoriesService: Symbol.for("FeaturedCategoriesService"),
+  FeaturedCategoriesController: Symbol.for("FeaturedCategoriesController"),
 };

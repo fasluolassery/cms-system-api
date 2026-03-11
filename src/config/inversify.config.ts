@@ -22,6 +22,9 @@ import { PageSectionController } from "../modules/page-section/page-section.cont
 import { HeroBannerRepository } from "../modules/hero-banner/hero-banner.repository";
 import { HeroBannerService } from "../modules/hero-banner/hero-banner.service";
 import { HeroBannerController } from "../modules/hero-banner/hero-banner.controller";
+import { FeaturedCategoriesRepository } from "../modules/featured-categories/featured-categories.repository";
+import { FeaturedCategoriesService } from "../modules/featured-categories/featured-categories.service";
+import { FeaturedCategoriesController } from "../modules/featured-categories/featured-categories.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -36,6 +39,11 @@ import type {
   IHeroBannerRepository,
   IHeroBannerService,
 } from "../modules/hero-banner/interfaces";
+import type {
+  IFeaturedCategoriesController,
+  IFeaturedCategoriesRepository,
+  IFeaturedCategoriesService,
+} from "../modules/featured-categories/interfaces";
 
 const container = new Container();
 
@@ -70,5 +78,16 @@ container.bind<IPageSectionController>(TYPES.PageSectionController).to(PageSecti
 container.bind<IHeroBannerRepository>(TYPES.HeroBannerRepository).to(HeroBannerRepository);
 container.bind<IHeroBannerService>(TYPES.HeroBannerService).to(HeroBannerService);
 container.bind<IHeroBannerController>(TYPES.HeroBannerController).to(HeroBannerController);
+
+// FeaturedCategories Module
+container
+  .bind<IFeaturedCategoriesRepository>(TYPES.FeaturedCategoriesRepository)
+  .to(FeaturedCategoriesRepository);
+container
+  .bind<IFeaturedCategoriesService>(TYPES.FeaturedCategoriesService)
+  .to(FeaturedCategoriesService);
+container
+  .bind<IFeaturedCategoriesController>(TYPES.FeaturedCategoriesController)
+  .to(FeaturedCategoriesController);
 
 export { container };
