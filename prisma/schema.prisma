@@ -64,17 +64,18 @@ model Page {
 }
 
 model PageSection {
-  id         String          @id @default(uuid())
-  pageId     String          @map("page_id")
-  type       PageSectionType @default(Custom) @map("section_type")
-  sortOrder  Int             @map("sort_order")
-  isActive   Boolean         @default(true) @map("is_active")
-  data       Json            @default("{}") @map("data")
-  createdBy  String          @map("created_by")
-  updatedBy  String?         @map("updated_by")
-  createdAt  DateTime        @default(now()) @map("created_at")
-  updatedAt  DateTime        @updatedAt @map("updated_at")
-  heroBanner HeroBanner?
+  id                 String              @id @default(uuid())
+  pageId             String              @map("page_id")
+  type               PageSectionType     @default(Custom) @map("section_type")
+  sortOrder          Int                 @map("sort_order")
+  isActive           Boolean             @default(true) @map("is_active")
+  data               Json                @default("{}") @map("data")
+  createdBy          String              @map("created_by")
+  updatedBy          String?             @map("updated_by")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+  heroBanner         HeroBanner?
+  featuredCategories FeaturedCategories?
 
   page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
 
@@ -102,4 +103,39 @@ model HeroBanner {
   pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
 
   @@map("hero_banners")
+}
+
+model FeaturedCategories {
+  id            String                 @id @default(uuid())
+  pageSectionId String                 @unique @map("page_section_id")
+  title         String
+  subtitle      String?
+  items         FeaturedCategoryItem[]
+  isActive      Boolean                @default(true) @map("is_active")
+  createdBy     String                 @map("created_by")
+  updatedBy     String?                @map("updated_by")
+  createdAt     DateTime               @default(now()) @map("created_at")
+  updatedAt     DateTime               @updatedAt @map("updated_at")
+
+  pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+
+  @@map("featured_categories")
+}
+
+model FeaturedCategoryItem {
+  id                   String   @id @default(uuid())
+  featuredCategoriesId String   @map("featured_categories_id")
+  title                String
+  description          String?
+  imageUrl             String   @map("image_url")
+  slug                 String?  @map("link_url")
+  sortOrder            Int      @map("sort_order")
+  isActive             Boolean  @default(true) @map("is_active")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  featuredCategories FeaturedCategories @relation(fields: [featuredCategoriesId], references: [id], onDelete: Cascade)
+
+  @@index([featuredCategoriesId, sortOrder])
+  @@map("featured_category_items")
 }
