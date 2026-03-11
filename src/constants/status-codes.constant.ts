@@ -100,4 +100,13 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "Featured categories already exist for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type FeaturedCategories",
   },
+  PROMO_BANNER: {
+    BANNER_CREATED_SUCCESS: "Promo banner created successfully",
+    BANNER_FETCHED_SUCCESS: "Promo banner retrieved successfully",
+    BANNER_UPDATED_SUCCESS: "Promo banner updated successfully",
+    BANNER_DELETED_SUCCESS: "Promo banner deleted successfully",
+    BANNER_NOT_FOUND: "Promo banner not found",
+    ALREADY_EXISTS: "A promo banner already exists for this page section",
+    INVALID_SECTION_TYPE: "The specified page section is not of type PromoBanner",
+  },
 } as const;

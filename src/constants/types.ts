@@ -35,4 +35,9 @@ export const TYPES = {
   FeaturedCategoriesRepository: Symbol.for("FeaturedCategoriesRepository"),
   FeaturedCategoriesService: Symbol.for("FeaturedCategoriesService"),
   FeaturedCategoriesController: Symbol.for("FeaturedCategoriesController"),
+
+  // PromoBanner Module
+  PromoBannerRepository: Symbol.for("PromoBannerRepository"),
+  PromoBannerService: Symbol.for("PromoBannerService"),
+  PromoBannerController: Symbol.for("PromoBannerController"),
 };

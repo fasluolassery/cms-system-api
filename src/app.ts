@@ -9,6 +9,7 @@ import { pageRouter } from "./modules/page/page.routes";
 import { pageSectionRouter } from "./modules/page-section/page-section.routes";
 import { heroBannerRouter } from "./modules/hero-banner/hero-banner.routes";
 import { featuredCategoriesRouter } from "./modules/featured-categories/featured-categories.routes";
+import { promoBannerRouter } from "./modules/promo-banner/promo-banner.routes";
 
 export const createApp = (): Application => {
   const app = express();
@@ -37,6 +38,7 @@ export const createApp = (): Application => {
   app.use("/api/pages/:pageId/sections", pageSectionRouter);
   app.use("/api/hero-banners", heroBannerRouter);
   app.use("/api/featured-categories", featuredCategoriesRouter);
+  app.use("/api/promo-banners", promoBannerRouter);
 
   // 404 handler
   app.use(notFoundHandler);
