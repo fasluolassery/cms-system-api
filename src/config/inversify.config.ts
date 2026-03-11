@@ -25,6 +25,9 @@ import { HeroBannerController } from "../modules/hero-banner/hero-banner.control
 import { FeaturedCategoriesRepository } from "../modules/featured-categories/featured-categories.repository";
 import { FeaturedCategoriesService } from "../modules/featured-categories/featured-categories.service";
 import { FeaturedCategoriesController } from "../modules/featured-categories/featured-categories.controller";
+import { PromoBannerRepository } from "../modules/promo-banner/promo-banner.repository";
+import { PromoBannerService } from "../modules/promo-banner/promo-banner.service";
+import { PromoBannerController } from "../modules/promo-banner/promo-banner.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -44,6 +47,11 @@ import type {
   IFeaturedCategoriesRepository,
   IFeaturedCategoriesService,
 } from "../modules/featured-categories/interfaces";
+import type {
+  IPromoBannerController,
+  IPromoBannerRepository,
+  IPromoBannerService,
+} from "../modules/promo-banner/interfaces";
 
 const container = new Container();
 
@@ -89,5 +97,10 @@ container
 container
   .bind<IFeaturedCategoriesController>(TYPES.FeaturedCategoriesController)
   .to(FeaturedCategoriesController);
+
+// PromoBanner Module
+container.bind<IPromoBannerRepository>(TYPES.PromoBannerRepository).to(PromoBannerRepository);
+container.bind<IPromoBannerService>(TYPES.PromoBannerService).to(PromoBannerService);
+container.bind<IPromoBannerController>(TYPES.PromoBannerController).to(PromoBannerController);
 
 export { container };
