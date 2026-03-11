@@ -8,6 +8,7 @@ import { corsMiddleware } from "./config/cors.config";
 import { pageRouter } from "./modules/page/page.routes";
 import { pageSectionRouter } from "./modules/page-section/page-section.routes";
 import { heroBannerRouter } from "./modules/hero-banner/hero-banner.routes";
+import { featuredCategoriesRouter } from "./modules/featured-categories/featured-categories.routes";
 
 export const createApp = (): Application => {
   const app = express();
@@ -35,6 +36,7 @@ export const createApp = (): Application => {
   app.use("/api/pages", pageRouter);
   app.use("/api/pages/:pageId/sections", pageSectionRouter);
   app.use("/api/hero-banners", heroBannerRouter);
+  app.use("/api/featured-categories", featuredCategoriesRouter);
 
   // 404 handler
   app.use(notFoundHandler);

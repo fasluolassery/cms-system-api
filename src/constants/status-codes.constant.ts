@@ -91,4 +91,13 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "A hero banner already exists for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type HeroBanner",
   },
+  FEATURED_CATEGORIES: {
+    CATEGORIES_CREATED_SUCCESS: "Featured categories created successfully",
+    CATEGORIES_FETCHED_SUCCESS: "Featured categories retrieved successfully",
+    CATEGORIES_UPDATED_SUCCESS: "Featured categories updated successfully",
+    CATEGORIES_DELETED_SUCCESS: "Featured categories deleted successfully",
+    CATEGORIES_NOT_FOUND: "Featured categories not found",
+    ALREADY_EXISTS: "Featured categories already exist for this page section",
+    INVALID_SECTION_TYPE: "The specified page section is not of type FeaturedCategories",
+  },
 } as const;
