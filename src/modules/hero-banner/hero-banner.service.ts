@@ -2,11 +2,11 @@ import { inject, injectable } from "inversify";
 import { ResponseMessages, TYPES } from "../../constants";
 import { CreateHeroBannerDto, HeroBannerDto, UpdateHeroBannerDto } from "./dto";
 import { IHeroBannerRepository, IHeroBannerService } from "./interfaces";
-import { NotFoundError, ConflictError } from "../../shared/errors";
+import { NotFoundError, ConflictError, BadRequestError } from "../../shared/errors";
 import { mapToHeroBannerDto } from "./mappers/hero-banner.mapper";
 import { IPageSectionRepository } from "../page-section/interfaces";
 import { excludeUndefined } from "../../shared/utils";
-import { Prisma } from "@prisma/client";
+import { PageSectionType, Prisma } from "@prisma/client";
 
 @injectable()
 export class HeroBannerService implements IHeroBannerService {
@@ -19,6 +19,14 @@ export class HeroBannerService implements IHeroBannerService {
     const pageSection = await this.pageSectionRepository.findById(data.pageSectionId);
     if (!pageSection) {
       throw new NotFoundError(ResponseMessages.PAGE_SECTION.SECTION_NOT_FOUND);
+    }
+
+    if (pageSection.type !== PageSectionType.HeroBanner) {
+      throw new BadRequestError(ResponseMessages.HERO_BANNER.INVALID_SECTION_TYPE);
+    }
+
+    if (!pageSection.isActive) {
+      throw new BadRequestError(ResponseMessages.PAGE_SECTION.SECTION_INACTIVE);
     }
 
     const existingBanner = await this.heroBannerRepository.findByPageSectionId(data.pageSectionId);
