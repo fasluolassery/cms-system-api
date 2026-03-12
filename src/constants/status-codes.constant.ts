@@ -109,4 +109,13 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "A promo banner already exists for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type PromoBanner",
   },
+  TESTIMONIALS: {
+    TESTIMONIALS_CREATED_SUCCESS: "Testimonials created successfully",
+    TESTIMONIALS_FETCHED_SUCCESS: "Testimonials retrieved successfully",
+    TESTIMONIALS_UPDATED_SUCCESS: "Testimonials updated successfully",
+    TESTIMONIALS_DELETED_SUCCESS: "Testimonials deleted successfully",
+    TESTIMONIALS_NOT_FOUND: "Testimonials not found",
+    ALREADY_EXISTS: "Testimonials already exist for this page section",
+    INVALID_SECTION_TYPE: "The specified page section is not of type Testimonial",
+  },
 } as const;
