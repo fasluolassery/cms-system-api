@@ -37,6 +37,9 @@ import { ContentBlockController } from "../modules/content-block/content-block.c
 import { CtaSectionRepository } from "../modules/cta-section/cta-section.repository";
 import { CtaSectionService } from "../modules/cta-section/cta-section.service";
 import { CtaSectionController } from "../modules/cta-section/cta-section.controller";
+import { FaqRepository } from "../modules/faq/faq.repository";
+import { FaqService } from "../modules/faq/faq.service";
+import { FaqController } from "../modules/faq/faq.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -76,6 +79,7 @@ import type {
   ICtaSectionRepository,
   ICtaSectionService,
 } from "../modules/cta-section/interfaces";
+import type { IFaqController, IFaqRepository, IFaqService } from "../modules/faq/interfaces";
 
 const container = new Container();
 
@@ -141,5 +145,10 @@ container.bind<IContentBlockController>(TYPES.ContentBlockController).to(Content
 container.bind<ICtaSectionRepository>(TYPES.CtaSectionRepository).to(CtaSectionRepository);
 container.bind<ICtaSectionService>(TYPES.CtaSectionService).to(CtaSectionService);
 container.bind<ICtaSectionController>(TYPES.CtaSectionController).to(CtaSectionController);
+
+// Faq Module
+container.bind<IFaqRepository>(TYPES.FaqRepository).to(FaqRepository);
+container.bind<IFaqService>(TYPES.FaqService).to(FaqService);
+container.bind<IFaqController>(TYPES.FaqController).to(FaqController);
 
 export { container };

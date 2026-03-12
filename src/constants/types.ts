@@ -55,4 +55,9 @@ export const TYPES = {
   CtaSectionRepository: Symbol.for("CtaSectionRepository"),
   CtaSectionService: Symbol.for("CtaSectionService"),
   CtaSectionController: Symbol.for("CtaSectionController"),
+
+  // Faq Module
+  FaqRepository: Symbol.for("FaqRepository"),
+  FaqService: Symbol.for("FaqService"),
+  FaqController: Symbol.for("FaqController"),
 };

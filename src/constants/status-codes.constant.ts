@@ -136,4 +136,13 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "A CTA section already exists for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type CtaSection",
   },
+  FAQ: {
+    FAQ_CREATED_SUCCESS: "FAQ created successfully",
+    FAQS_FETCHED_SUCCESS: "FAQs retrieved successfully",
+    FAQ_UPDATED_SUCCESS: "FAQ updated successfully",
+    FAQ_DELETED_SUCCESS: "FAQ deleted successfully",
+    FAQ_NOT_FOUND: "FAQ not found",
+    ALREADY_EXISTS: "An FAQ already exists for this page section",
+    INVALID_SECTION_TYPE: "The specified page section is not of type Faq",
+  },
 } as const;
