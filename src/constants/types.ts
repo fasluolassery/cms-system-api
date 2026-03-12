@@ -40,4 +40,9 @@ export const TYPES = {
   PromoBannerRepository: Symbol.for("PromoBannerRepository"),
   PromoBannerService: Symbol.for("PromoBannerService"),
   PromoBannerController: Symbol.for("PromoBannerController"),
+
+  // Testimonials Module
+  TestimonialsRepository: Symbol.for("TestimonialsRepository"),
+  TestimonialsService: Symbol.for("TestimonialsService"),
+  TestimonialsController: Symbol.for("TestimonialsController"),
 };
