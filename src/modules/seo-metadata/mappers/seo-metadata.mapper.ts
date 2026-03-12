@@ -24,4 +24,3 @@ export const mapToSeoMetadataDto = (metadata: SeoMetadata): SeoMetadataDto => {
     updatedAt: metadata.updatedAt,
   };
 };
-

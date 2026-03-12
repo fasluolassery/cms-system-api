@@ -26,10 +26,7 @@ export const UpdateSeoMetadataSchema = z.object({
     .trim()
     .max(200, { message: "Open Graph description cannot exceed 200 characters" })
     .optional(),
-  ogImage: z
-    .string()
-    .url({ message: "Open Graph image must be a valid URL" })
-    .optional(),
+  ogImage: z.string().url({ message: "Open Graph image must be a valid URL" }).optional(),
   twitterCard: z
     .string()
     .trim()
@@ -45,17 +42,10 @@ export const UpdateSeoMetadataSchema = z.object({
     .trim()
     .max(200, { message: "Twitter description cannot exceed 200 characters" })
     .optional(),
-  twitterImage: z
-    .string()
-    .url({ message: "Twitter image must be a valid URL" })
-    .optional(),
-  canonicalUrl: z
-    .string()
-    .url({ message: "Canonical URL must be a valid URL" })
-    .optional(),
+  twitterImage: z.string().url({ message: "Twitter image must be a valid URL" }).optional(),
+  canonicalUrl: z.string().url({ message: "Canonical URL must be a valid URL" }).optional(),
   noIndex: z.boolean().optional(),
   noFollow: z.boolean().optional(),
 });
 
 export type UpdateSeoMetadataDto = z.infer<typeof UpdateSeoMetadataSchema>;
-

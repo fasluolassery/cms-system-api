@@ -46,4 +46,3 @@ export class SeoMetadataController implements ISeoMetadataController {
     sendSuccess(res, ResponseMessages.SEO_METADATA.METADATA_DELETED_SUCCESS);
   }
 }
-

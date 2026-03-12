@@ -54,4 +54,3 @@ seoMetadataRouter
   );
 
 export { seoMetadataRouter };
-

@@ -27,4 +27,3 @@ export class SeoMetadataRepository implements ISeoMetadataRepository {
     await this.prisma.seoMetadata.delete({ where: { id } });
   }
 }
-

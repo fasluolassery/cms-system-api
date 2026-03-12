@@ -8,4 +8,3 @@ export interface ISeoMetadataController {
   updateSeoMetadata(req: AuthRequest, res: Response): Promise<void>;
   deleteSeoMetadata(req: AuthRequest, res: Response): Promise<void>;
 }
-

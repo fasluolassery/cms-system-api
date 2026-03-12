@@ -152,7 +152,6 @@ export const ResponseMessages = {
     METADATA_DELETED_SUCCESS: "SEO metadata deleted successfully",
     METADATA_NOT_FOUND: "SEO metadata not found",
     ALREADY_EXISTS: "SEO metadata already exists for this page",
-    CONFLICT_WITH_PUBLISHED_PAGE:
-      "Cannot set noIndex or noFollow to true for a published page",
+    CONFLICT_WITH_PUBLISHED_PAGE: "Cannot set noIndex or noFollow to true for a published page",
   },
 } as const;

@@ -31,4 +31,3 @@ export const SeoMetadataIdParamsSchema = z.object({
 export const PageIdParamsSchema = z.object({
   pageId: z.string().uuid(),
 });
-

@@ -7,4 +7,3 @@ export interface ISeoMetadataRepository {
   update(id: string, data: Prisma.SeoMetadataUpdateInput): Promise<SeoMetadata>;
   delete(id: string): Promise<void>;
 }
-
