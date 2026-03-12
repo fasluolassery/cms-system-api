@@ -50,4 +50,9 @@ export const TYPES = {
   ContentBlockRepository: Symbol.for("ContentBlockRepository"),
   ContentBlockService: Symbol.for("ContentBlockService"),
   ContentBlockController: Symbol.for("ContentBlockController"),
+
+  // CtaSection Module
+  CtaSectionRepository: Symbol.for("CtaSectionRepository"),
+  CtaSectionService: Symbol.for("CtaSectionService"),
+  CtaSectionController: Symbol.for("CtaSectionController"),
 };

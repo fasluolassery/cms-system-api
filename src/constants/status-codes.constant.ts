@@ -127,4 +127,13 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "A content block already exists for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type ContentBlock",
   },
+  CTA_SECTION: {
+    SECTION_CREATED_SUCCESS: "CTA section created successfully",
+    SECTION_FETCHED_SUCCESS: "CTA section retrieved successfully",
+    SECTION_UPDATED_SUCCESS: "CTA section updated successfully",
+    SECTION_DELETED_SUCCESS: "CTA section deleted successfully",
+    SECTION_NOT_FOUND: "CTA section not found",
+    ALREADY_EXISTS: "A CTA section already exists for this page section",
+    INVALID_SECTION_TYPE: "The specified page section is not of type CtaSection",
+  },
 } as const;

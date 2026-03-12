@@ -34,6 +34,9 @@ import { TestimonialsController } from "../modules/testimonials/testimonials.con
 import { ContentBlockRepository } from "../modules/content-block/content-block.repository";
 import { ContentBlockService } from "../modules/content-block/content-block.service";
 import { ContentBlockController } from "../modules/content-block/content-block.controller";
+import { CtaSectionRepository } from "../modules/cta-section/cta-section.repository";
+import { CtaSectionService } from "../modules/cta-section/cta-section.service";
+import { CtaSectionController } from "../modules/cta-section/cta-section.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -68,6 +71,11 @@ import type {
   IContentBlockRepository,
   IContentBlockService,
 } from "../modules/content-block/interfaces";
+import type {
+  ICtaSectionController,
+  ICtaSectionRepository,
+  ICtaSectionService,
+} from "../modules/cta-section/interfaces";
 
 const container = new Container();
 
@@ -128,5 +136,10 @@ container.bind<ITestimonialsController>(TYPES.TestimonialsController).to(Testimo
 container.bind<IContentBlockRepository>(TYPES.ContentBlockRepository).to(ContentBlockRepository);
 container.bind<IContentBlockService>(TYPES.ContentBlockService).to(ContentBlockService);
 container.bind<IContentBlockController>(TYPES.ContentBlockController).to(ContentBlockController);
+
+// CtaSection Module
+container.bind<ICtaSectionRepository>(TYPES.CtaSectionRepository).to(CtaSectionRepository);
+container.bind<ICtaSectionService>(TYPES.CtaSectionService).to(CtaSectionService);
+container.bind<ICtaSectionController>(TYPES.CtaSectionController).to(CtaSectionController);
 
 export { container };
