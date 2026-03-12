@@ -59,6 +59,7 @@ model Page {
   createdAt          DateTime      @default(now()) @map("created_at")
   updatedAt          DateTime      @updatedAt @map("updated_at")
   pageSections       PageSection[]
+  seoMetadata        SeoMetadata?
 
   @@map("pages")
 }
@@ -276,4 +277,30 @@ model FaqItem {
 
   @@index([faqId, sortOrder])
   @@map("faq_items")
+}
+
+model SeoMetadata {
+  id                 String   @id @default(uuid())
+  pageId             String   @unique @map("page_id")
+  metaTitle          String?  @map("meta_title")
+  metaDescription    String?  @map("meta_description")
+  metaKeywords       String?  @map("meta_keywords")
+  ogTitle            String?  @map("og_title")
+  ogDescription      String?  @map("og_description")
+  ogImage            String?  @map("og_image_url")
+  twitterCard        String?  @map("twitter_card")
+  twitterTitle       String?  @map("twitter_title")
+  twitterDescription String?  @map("twitter_description")
+  twitterImage       String?  @map("twitter_image_url")
+  canonicalUrl       String?  @map("canonical_url")
+  noIndex            Boolean  @default(false) @map("no_index")
+  noFollow           Boolean  @default(false) @map("no_follow")
+  createdBy          String   @map("created_by")
+  updatedBy          String?  @map("updated_by")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@map("seo_metadata")
 }
