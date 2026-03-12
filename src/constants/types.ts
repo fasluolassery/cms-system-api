@@ -60,4 +60,9 @@ export const TYPES = {
   FaqRepository: Symbol.for("FaqRepository"),
   FaqService: Symbol.for("FaqService"),
   FaqController: Symbol.for("FaqController"),
+
+  // SeoMetadata Module
+  SeoMetadataRepository: Symbol.for("SeoMetadataRepository"),
+  SeoMetadataService: Symbol.for("SeoMetadataService"),
+  SeoMetadataController: Symbol.for("SeoMetadataController"),
 };

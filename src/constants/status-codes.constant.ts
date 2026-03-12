@@ -145,4 +145,14 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "An FAQ already exists for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type Faq",
   },
+  SEO_METADATA: {
+    METADATA_CREATED_SUCCESS: "SEO metadata created successfully",
+    METADATA_FETCHED_SUCCESS: "SEO metadata retrieved successfully",
+    METADATA_UPDATED_SUCCESS: "SEO metadata updated successfully",
+    METADATA_DELETED_SUCCESS: "SEO metadata deleted successfully",
+    METADATA_NOT_FOUND: "SEO metadata not found",
+    ALREADY_EXISTS: "SEO metadata already exists for this page",
+    CONFLICT_WITH_PUBLISHED_PAGE:
+      "Cannot set noIndex or noFollow to true for a published page",
+  },
 } as const;

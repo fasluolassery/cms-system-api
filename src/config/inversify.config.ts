@@ -40,6 +40,9 @@ import { CtaSectionController } from "../modules/cta-section/cta-section.control
 import { FaqRepository } from "../modules/faq/faq.repository";
 import { FaqService } from "../modules/faq/faq.service";
 import { FaqController } from "../modules/faq/faq.controller";
+import { SeoMetadataRepository } from "../modules/seo-metadata/seo-metadata.repository";
+import { SeoMetadataService } from "../modules/seo-metadata/seo-metadata.service";
+import { SeoMetadataController } from "../modules/seo-metadata/seo-metadata.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -80,6 +83,11 @@ import type {
   ICtaSectionService,
 } from "../modules/cta-section/interfaces";
 import type { IFaqController, IFaqRepository, IFaqService } from "../modules/faq/interfaces";
+import type {
+  ISeoMetadataController,
+  ISeoMetadataRepository,
+  ISeoMetadataService,
+} from "../modules/seo-metadata/interfaces";
 
 const container = new Container();
 
@@ -150,5 +158,10 @@ container.bind<ICtaSectionController>(TYPES.CtaSectionController).to(CtaSectionC
 container.bind<IFaqRepository>(TYPES.FaqRepository).to(FaqRepository);
 container.bind<IFaqService>(TYPES.FaqService).to(FaqService);
 container.bind<IFaqController>(TYPES.FaqController).to(FaqController);
+
+// SeoMetadata Module
+container.bind<ISeoMetadataRepository>(TYPES.SeoMetadataRepository).to(SeoMetadataRepository);
+container.bind<ISeoMetadataService>(TYPES.SeoMetadataService).to(SeoMetadataService);
+container.bind<ISeoMetadataController>(TYPES.SeoMetadataController).to(SeoMetadataController);
 
 export { container };

@@ -1,0 +1,27 @@
+import type { SeoMetadata } from "@prisma/client";
+import type { SeoMetadataDto } from "../dto";
+
+export const mapToSeoMetadataDto = (metadata: SeoMetadata): SeoMetadataDto => {
+  return {
+    id: metadata.id,
+    pageId: metadata.pageId,
+    metaTitle: metadata.metaTitle,
+    metaDescription: metadata.metaDescription,
+    metaKeywords: metadata.metaKeywords,
+    ogTitle: metadata.ogTitle,
+    ogDescription: metadata.ogDescription,
+    ogImage: metadata.ogImage,
+    twitterCard: metadata.twitterCard,
+    twitterTitle: metadata.twitterTitle,
+    twitterDescription: metadata.twitterDescription,
+    twitterImage: metadata.twitterImage,
+    canonicalUrl: metadata.canonicalUrl,
+    noIndex: metadata.noIndex,
+    noFollow: metadata.noFollow,
+    createdBy: metadata.createdBy,
+    updatedBy: metadata.updatedBy,
+    createdAt: metadata.createdAt,
+    updatedAt: metadata.updatedAt,
+  };
+};
+
