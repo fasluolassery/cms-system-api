@@ -15,6 +15,7 @@ import { contentBlockRouter } from "./modules/content-block/content-block.routes
 import { ctaSectionRouter } from "./modules/cta-section/cta-section.routes";
 import { faqRouter } from "./modules/faq/faq.routes";
 import { seoMetadataRouter } from "./modules/seo-metadata/seo-metadata.routes";
+import { menuRouter } from "./modules/menu/menu.routes";
 
 export const createApp = (): Application => {
   const app = express();
@@ -49,6 +50,7 @@ export const createApp = (): Application => {
   app.use("/api/cta-sections", ctaSectionRouter);
   app.use("/api/faqs", faqRouter);
   app.use("/api/seo-metadata", seoMetadataRouter);
+  app.use("/api/menus", menuRouter);
 
   // 404 handler
   app.use(notFoundHandler);

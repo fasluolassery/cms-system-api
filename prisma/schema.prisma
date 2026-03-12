@@ -60,6 +60,7 @@ model Page {
   updatedAt          DateTime      @updatedAt @map("updated_at")
   pageSections       PageSection[]
   seoMetadata        SeoMetadata?
+  menuItems          MenuItem[]
 
   @@map("pages")
 }
@@ -183,17 +184,17 @@ model Testimonials {
 }
 
 model TestimonialItem {
-  id             String       @id @default(uuid())
-  testimonialsId String       @map("testimonials_id")
+  id             String   @id @default(uuid())
+  testimonialsId String   @map("testimonials_id")
   content        String
-  authorName     String       @map("author_name")
-  authorTitle    String?      @map("author_title")
-  authorImage    String?      @map("author_image_url")
-  rating         Int?         @default(5)
-  sortOrder      Int          @map("sort_order")
-  isActive       Boolean      @default(true) @map("is_active")
-  createdAt      DateTime     @default(now()) @map("created_at")
-  updatedAt      DateTime     @updatedAt @map("updated_at")
+  authorName     String   @map("author_name")
+  authorTitle    String?  @map("author_title")
+  authorImage    String?  @map("author_image_url")
+  rating         Int?     @default(5)
+  sortOrder      Int      @map("sort_order")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
 
   testimonials Testimonials @relation(fields: [testimonialsId], references: [id], onDelete: Cascade)
 
@@ -264,14 +265,14 @@ model Faq {
 }
 
 model FaqItem {
-  id         String   @id @default(uuid())
-  faqId      String   @map("faq_id")
-  question   String
-  answer     String   @db.Text
-  sortOrder  Int      @map("sort_order")
-  isActive   Boolean  @default(true) @map("is_active")
-  createdAt  DateTime @default(now()) @map("created_at")
-  updatedAt  DateTime @updatedAt @map("updated_at")
+  id        String   @id @default(uuid())
+  faqId     String   @map("faq_id")
+  question  String
+  answer    String   @db.Text
+  sortOrder Int      @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   faq Faq @relation(fields: [faqId], references: [id], onDelete: Cascade)
 
@@ -303,4 +304,53 @@ model SeoMetadata {
   page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
 
   @@map("seo_metadata")
+}
+
+enum MenuLocation {
+  Primary
+  Secondary
+  Footer
+  Sidebar
+  Custom
+}
+
+model Menu {
+  id        String       @id @default(uuid())
+  name      String
+  location  MenuLocation @default(Primary)
+  isActive  Boolean      @default(true) @map("is_active")
+  createdBy String       @map("created_by")
+  updatedBy String?      @map("updated_by")
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+  items     MenuItem[]
+
+  @@unique([name, location], map: "uq_menus_name_location")
+  @@map("menus")
+}
+
+model MenuItem {
+  id           String   @id @default(uuid())
+  menuId       String   @map("menu_id")
+  parentId     String?  @map("parent_id")
+  pageId       String?  @map("page_id")
+  label        String
+  externalUrl  String?  @map("external_url")
+  icon         String?
+  sortOrder    Int      @map("sort_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  openInNewTab Boolean  @default(false) @map("open_in_new_tab")
+  createdBy    String   @map("created_by")
+  updatedBy    String?  @map("updated_by")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  menu     Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parent   MenuItem?  @relation("MenuItemToParent", fields: [parentId], references: [id], onDelete: Cascade)
+  children MenuItem[] @relation("MenuItemToParent")
+  page     Page?      @relation(fields: [pageId], references: [id], onDelete: SetNull)
+
+  @@index([menuId, sortOrder], map: "idx_menu_items_menu_id_sort_order")
+  @@index([menuId, parentId, sortOrder], map: "idx_menu_items_menu_id_parent_id_sort_order")
+  @@map("menu_items")
 }

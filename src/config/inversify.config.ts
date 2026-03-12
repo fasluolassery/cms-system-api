@@ -43,6 +43,9 @@ import { FaqController } from "../modules/faq/faq.controller";
 import { SeoMetadataRepository } from "../modules/seo-metadata/seo-metadata.repository";
 import { SeoMetadataService } from "../modules/seo-metadata/seo-metadata.service";
 import { SeoMetadataController } from "../modules/seo-metadata/seo-metadata.controller";
+import { MenuRepository } from "../modules/menu/menu.repository";
+import { MenuService } from "../modules/menu/menu.service";
+import { MenuController } from "../modules/menu/menu.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -88,6 +91,7 @@ import type {
   ISeoMetadataRepository,
   ISeoMetadataService,
 } from "../modules/seo-metadata/interfaces";
+import type { IMenuController, IMenuRepository, IMenuService } from "../modules/menu/interfaces";
 
 const container = new Container();
 
@@ -163,5 +167,10 @@ container.bind<IFaqController>(TYPES.FaqController).to(FaqController);
 container.bind<ISeoMetadataRepository>(TYPES.SeoMetadataRepository).to(SeoMetadataRepository);
 container.bind<ISeoMetadataService>(TYPES.SeoMetadataService).to(SeoMetadataService);
 container.bind<ISeoMetadataController>(TYPES.SeoMetadataController).to(SeoMetadataController);
+
+// Menu Module
+container.bind<IMenuRepository>(TYPES.MenuRepository).to(MenuRepository);
+container.bind<IMenuService>(TYPES.MenuService).to(MenuService);
+container.bind<IMenuController>(TYPES.MenuController).to(MenuController);
 
 export { container };
