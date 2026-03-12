@@ -154,4 +154,14 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "SEO metadata already exists for this page",
     CONFLICT_WITH_PUBLISHED_PAGE: "Cannot set noIndex or noFollow to true for a published page",
   },
+  MENU: {
+    MENU_CREATED_SUCCESS: "Menu created successfully",
+    MENU_FETCHED_SUCCESS: "Menu retrieved successfully",
+    MENUS_FETCHED_SUCCESS: "Menus retrieved successfully",
+    MENU_UPDATED_SUCCESS: "Menu updated successfully",
+    MENU_DELETED_SUCCESS: "Menu deleted successfully",
+    MENU_NOT_FOUND: "Menu not found",
+    ALREADY_EXISTS: "A menu with this name and location already exists",
+    INVALID_SORT_ORDER: "Duplicate sortOrder detected within the same parent for a menu",
+  },
 } as const;

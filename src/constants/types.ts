@@ -65,4 +65,9 @@ export const TYPES = {
   SeoMetadataRepository: Symbol.for("SeoMetadataRepository"),
   SeoMetadataService: Symbol.for("SeoMetadataService"),
   SeoMetadataController: Symbol.for("SeoMetadataController"),
+
+  // Menu Module
+  MenuRepository: Symbol.for("MenuRepository"),
+  MenuService: Symbol.for("MenuService"),
+  MenuController: Symbol.for("MenuController"),
 };
