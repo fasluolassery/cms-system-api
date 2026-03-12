@@ -12,6 +12,7 @@ import { featuredCategoriesRouter } from "./modules/featured-categories/featured
 import { promoBannerRouter } from "./modules/promo-banner/promo-banner.routes";
 import { testimonialsRouter } from "./modules/testimonials/testimonials.routes";
 import { contentBlockRouter } from "./modules/content-block/content-block.routes";
+import { ctaSectionRouter } from "./modules/cta-section/cta-section.routes";
 
 export const createApp = (): Application => {
   const app = express();
@@ -43,6 +44,7 @@ export const createApp = (): Application => {
   app.use("/api/promo-banners", promoBannerRouter);
   app.use("/api/testimonials", testimonialsRouter);
   app.use("/api/content-blocks", contentBlockRouter);
+  app.use("/api/cta-sections", ctaSectionRouter);
 
   // 404 handler
   app.use(notFoundHandler);
