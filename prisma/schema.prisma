@@ -80,6 +80,7 @@ model PageSection {
   testimonials       Testimonials?
   contentBlock       ContentBlock?
   ctaSection         CtaSection?
+  faq                Faq?
 
   page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
 
@@ -242,4 +243,37 @@ model CtaSection {
   pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
 
   @@map("cta_sections")
+}
+
+model Faq {
+  id            String    @id @default(uuid())
+  pageSectionId String    @unique @map("page_section_id")
+  title         String
+  subtitle      String?
+  items         FaqItem[]
+  isActive      Boolean   @default(true) @map("is_active")
+  createdBy     String    @map("created_by")
+  updatedBy     String?   @map("updated_by")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+
+  @@map("faqs")
+}
+
+model FaqItem {
+  id         String   @id @default(uuid())
+  faqId      String   @map("faq_id")
+  question   String
+  answer     String   @db.Text
+  sortOrder  Int      @map("sort_order")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  faq Faq @relation(fields: [faqId], references: [id], onDelete: Cascade)
+
+  @@index([faqId, sortOrder])
+  @@map("faq_items")
 }
