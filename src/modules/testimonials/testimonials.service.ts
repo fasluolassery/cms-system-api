@@ -80,8 +80,30 @@ export class TestimonialsService implements ITestimonialsService {
       updateInput.items = {
         deleteMany: {}, // Delete all existing items
         create: items.map((item) => {
-          const { id: _itemId, ...itemData } = item;
-          return excludeUndefined(itemData) as Prisma.TestimonialItemCreateWithoutTestimonialsInput;
+          const { id: itemId, ...itemData } = item;
+
+          // Find existing item to merge if ID provided
+          const existingItem = itemId ? existing.items.find((i) => i.id === itemId) : undefined;
+
+          const mergedItem = {
+            content: itemData.content ?? existingItem?.content,
+            authorName: itemData.authorName ?? existingItem?.authorName,
+            authorTitle:
+              itemData.authorTitle !== undefined ? itemData.authorTitle : existingItem?.authorTitle,
+            authorImage:
+              itemData.authorImage !== undefined ? itemData.authorImage : existingItem?.authorImage,
+            rating: itemData.rating !== undefined ? itemData.rating : existingItem?.rating,
+            sortOrder: itemData.sortOrder ?? existingItem?.sortOrder,
+            isActive: itemData.isActive !== undefined ? itemData.isActive : existingItem?.isActive,
+          };
+
+          if (!mergedItem.content || !mergedItem.authorName || mergedItem.sortOrder === undefined) {
+            throw new BadRequestError(
+              "Each testimonial item must have content, authorName, and sortOrder",
+            );
+          }
+
+          return mergedItem as Prisma.TestimonialItemCreateWithoutTestimonialsInput;
         }),
       };
     }

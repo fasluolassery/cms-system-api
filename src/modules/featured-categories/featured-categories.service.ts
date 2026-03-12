@@ -91,10 +91,28 @@ export class FeaturedCategoriesService implements IFeaturedCategoriesService {
       updateInput.items = {
         deleteMany: {}, // Delete all existing items
         create: items.map((item) => {
-          const { id: _itemId, ...itemData } = item;
-          return excludeUndefined(
-            itemData,
-          ) as Prisma.FeaturedCategoryItemCreateWithoutFeaturedCategoriesInput;
+          const { id: itemId, ...itemData } = item;
+
+          // Find existing item to merge if ID provided
+          const existingItem = itemId ? existing.items.find((i) => i.id === itemId) : undefined;
+
+          const mergedItem = {
+            title: itemData.title ?? existingItem?.title,
+            imageUrl: itemData.imageUrl ?? existingItem?.imageUrl,
+            description:
+              itemData.description !== undefined ? itemData.description : existingItem?.description,
+            slug: itemData.slug !== undefined ? itemData.slug : existingItem?.slug,
+            sortOrder: itemData.sortOrder ?? existingItem?.sortOrder,
+            isActive: itemData.isActive !== undefined ? itemData.isActive : existingItem?.isActive,
+          };
+
+          if (!mergedItem.title || !mergedItem.imageUrl || mergedItem.sortOrder === undefined) {
+            throw new BadRequestError(
+              "Each category item must have title, imageUrl, and sortOrder",
+            );
+          }
+
+          return mergedItem as Prisma.FeaturedCategoryItemCreateWithoutFeaturedCategoriesInput;
         }),
       };
     }
