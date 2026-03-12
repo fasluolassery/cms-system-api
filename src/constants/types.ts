@@ -45,4 +45,9 @@ export const TYPES = {
   TestimonialsRepository: Symbol.for("TestimonialsRepository"),
   TestimonialsService: Symbol.for("TestimonialsService"),
   TestimonialsController: Symbol.for("TestimonialsController"),
+
+  // ContentBlock Module
+  ContentBlockRepository: Symbol.for("ContentBlockRepository"),
+  ContentBlockService: Symbol.for("ContentBlockService"),
+  ContentBlockController: Symbol.for("ContentBlockController"),
 };

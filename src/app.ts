@@ -11,6 +11,7 @@ import { heroBannerRouter } from "./modules/hero-banner/hero-banner.routes";
 import { featuredCategoriesRouter } from "./modules/featured-categories/featured-categories.routes";
 import { promoBannerRouter } from "./modules/promo-banner/promo-banner.routes";
 import { testimonialsRouter } from "./modules/testimonials/testimonials.routes";
+import { contentBlockRouter } from "./modules/content-block/content-block.routes";
 
 export const createApp = (): Application => {
   const app = express();
@@ -41,6 +42,7 @@ export const createApp = (): Application => {
   app.use("/api/featured-categories", featuredCategoriesRouter);
   app.use("/api/promo-banners", promoBannerRouter);
   app.use("/api/testimonials", testimonialsRouter);
+  app.use("/api/content-blocks", contentBlockRouter);
 
   // 404 handler
   app.use(notFoundHandler);
