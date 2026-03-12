@@ -78,6 +78,7 @@ model PageSection {
   featuredCategories FeaturedCategories?
   promoBanner        PromoBanner?
   testimonials       Testimonials?
+  contentBlock       ContentBlock?
 
   page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
 
@@ -195,4 +196,30 @@ model TestimonialItem {
 
   @@index([testimonialsId, sortOrder])
   @@map("testimonial_items")
+}
+
+enum ImagePosition {
+  Left
+  Right
+}
+
+model ContentBlock {
+  id            String        @id @default(uuid())
+  pageSectionId String        @unique @map("page_section_id")
+  title         String
+  subtitle      String?
+  content       String        @db.Text
+  imageUrl      String?       @map("image_url")
+  imagePosition ImagePosition @default(Left) @map("image_position")
+  buttonText    String?       @map("button_text")
+  buttonUrl     String?       @map("button_url")
+  isActive      Boolean       @default(true) @map("is_active")
+  createdBy     String        @map("created_by")
+  updatedBy     String?       @map("updated_by")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+
+  @@map("content_blocks")
 }
