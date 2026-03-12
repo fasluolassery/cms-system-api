@@ -118,4 +118,13 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "Testimonials already exist for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type Testimonial",
   },
+  CONTENT_BLOCK: {
+    BLOCK_CREATED_SUCCESS: "Content block created successfully",
+    BLOCK_FETCHED_SUCCESS: "Content block retrieved successfully",
+    BLOCK_UPDATED_SUCCESS: "Content block updated successfully",
+    BLOCK_DELETED_SUCCESS: "Content block deleted successfully",
+    BLOCK_NOT_FOUND: "Content block not found",
+    ALREADY_EXISTS: "A content block already exists for this page section",
+    INVALID_SECTION_TYPE: "The specified page section is not of type ContentBlock",
+  },
 } as const;

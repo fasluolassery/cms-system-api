@@ -31,6 +31,9 @@ import { PromoBannerController } from "../modules/promo-banner/promo-banner.cont
 import { TestimonialsRepository } from "../modules/testimonials/testimonials.repository";
 import { TestimonialsService } from "../modules/testimonials/testimonials.service";
 import { TestimonialsController } from "../modules/testimonials/testimonials.controller";
+import { ContentBlockRepository } from "../modules/content-block/content-block.repository";
+import { ContentBlockService } from "../modules/content-block/content-block.service";
+import { ContentBlockController } from "../modules/content-block/content-block.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -60,6 +63,11 @@ import type {
   ITestimonialsRepository,
   ITestimonialsService,
 } from "../modules/testimonials/interfaces";
+import type {
+  IContentBlockController,
+  IContentBlockRepository,
+  IContentBlockService,
+} from "../modules/content-block/interfaces";
 
 const container = new Container();
 
@@ -115,5 +123,10 @@ container.bind<IPromoBannerController>(TYPES.PromoBannerController).to(PromoBann
 container.bind<ITestimonialsRepository>(TYPES.TestimonialsRepository).to(TestimonialsRepository);
 container.bind<ITestimonialsService>(TYPES.TestimonialsService).to(TestimonialsService);
 container.bind<ITestimonialsController>(TYPES.TestimonialsController).to(TestimonialsController);
+
+// ContentBlock Module
+container.bind<IContentBlockRepository>(TYPES.ContentBlockRepository).to(ContentBlockRepository);
+container.bind<IContentBlockService>(TYPES.ContentBlockService).to(ContentBlockService);
+container.bind<IContentBlockController>(TYPES.ContentBlockController).to(ContentBlockController);
 
 export { container };
