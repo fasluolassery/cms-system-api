@@ -164,4 +164,16 @@ export const ResponseMessages = {
     ALREADY_EXISTS: "A menu with this name and location already exists",
     INVALID_SORT_ORDER: "Duplicate sortOrder detected within the same parent for a menu",
   },
+  MEDIA: {
+    UPLOAD_SUCCESS: "File uploaded successfully",
+    FETCH_SUCCESS: "Media asset retrieved successfully",
+    FETCH_ALL_SUCCESS: "Media assets retrieved successfully",
+    DELETE_SUCCESS: "Media asset deleted successfully",
+    UPDATE_SUCCESS: "Media asset updated successfully",
+    NOT_FOUND: "Media asset not found",
+    UPLOAD_FAILED: "Failed to upload file",
+    INVALID_FILE_TYPE: "Invalid file type. Only images are allowed.",
+    FILE_TOO_LARGE: "File size too large. Maximum size is 5MB.",
+    NO_FILE_UPLOADED: "No file was uploaded",
+  },
 } as const;

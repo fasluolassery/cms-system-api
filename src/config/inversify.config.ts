@@ -46,6 +46,9 @@ import { SeoMetadataController } from "../modules/seo-metadata/seo-metadata.cont
 import { MenuRepository } from "../modules/menu/menu.repository";
 import { MenuService } from "../modules/menu/menu.service";
 import { MenuController } from "../modules/menu/menu.controller";
+import { MediaRepository } from "../modules/media/media.repository";
+import { MediaService } from "../modules/media/media.service";
+import { MediaController } from "../modules/media/media.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
@@ -92,6 +95,7 @@ import type {
   ISeoMetadataService,
 } from "../modules/seo-metadata/interfaces";
 import type { IMenuController, IMenuRepository, IMenuService } from "../modules/menu/interfaces";
+import type { IMediaController, IMediaRepository, IMediaService } from "../modules/media/interfaces";
 
 const container = new Container();
 
@@ -172,5 +176,10 @@ container.bind<ISeoMetadataController>(TYPES.SeoMetadataController).to(SeoMetada
 container.bind<IMenuRepository>(TYPES.MenuRepository).to(MenuRepository);
 container.bind<IMenuService>(TYPES.MenuService).to(MenuService);
 container.bind<IMenuController>(TYPES.MenuController).to(MenuController);
+
+// Media Module
+container.bind<IMediaRepository>(TYPES.MediaRepository).to(MediaRepository);
+container.bind<IMediaService>(TYPES.MediaService).to(MediaService);
+container.bind<IMediaController>(TYPES.MediaController).to(MediaController);
 
 export { container };
