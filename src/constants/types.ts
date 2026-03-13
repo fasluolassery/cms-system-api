@@ -70,4 +70,9 @@ export const TYPES = {
   MenuRepository: Symbol.for("MenuRepository"),
   MenuService: Symbol.for("MenuService"),
   MenuController: Symbol.for("MenuController"),
+
+  // Media Module
+  MediaRepository: Symbol.for("MediaRepository"),
+  MediaService: Symbol.for("MediaService"),
+  MediaController: Symbol.for("MediaController"),
 };
