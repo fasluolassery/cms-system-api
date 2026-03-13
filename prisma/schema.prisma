@@ -20,8 +20,11 @@ model User {
   password  String
   role      Role     @default(USER)
   isBlocked Boolean  @default(false) @map("is_blocked")
+  avatarId  String?  @map("avatar_id")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+
+  avatar MediaAsset? @relation(fields: [avatarId], references: [id])
 
   @@map("users")
 }
@@ -93,21 +96,23 @@ model PageSection {
 }
 
 model HeroBanner {
-  id            String   @id @default(uuid())
-  pageSectionId String   @unique @map("page_section_id")
-  title         String
-  subtitle      String?
-  desktopImage  String   @map("desktop_image_url")
-  mobileImage   String?  @map("mobile_image_url")
-  buttonText    String?  @map("button_text")
-  buttonUrl     String?  @map("button_url")
-  isActive      Boolean  @default(true) @map("is_active")
-  createdBy     String   @map("created_by")
-  updatedBy     String?  @map("updated_by")
-  createdAt     DateTime @default(now()) @map("created_at")
-  updatedAt     DateTime @updatedAt @map("updated_at")
+  id                  String   @id @default(uuid())
+  pageSectionId       String   @unique @map("page_section_id")
+  title               String
+  subtitle            String?
+  desktopMediaAssetId String?  @map("desktop_media_asset_id")
+  mobileMediaAssetId  String?  @map("mobile_media_asset_id")
+  buttonText          String?  @map("button_text")
+  buttonUrl           String?  @map("button_url")
+  isActive            Boolean  @default(true) @map("is_active")
+  createdBy           String   @map("created_by")
+  updatedBy           String?  @map("updated_by")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
 
-  pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+  pageSection  PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+  desktopImage MediaAsset? @relation("HeroBannerDesktopImage", fields: [desktopMediaAssetId], references: [id])
+  mobileImage  MediaAsset? @relation("HeroBannerMobileImage", fields: [mobileMediaAssetId], references: [id])
 
   @@map("hero_banners")
 }
@@ -134,7 +139,7 @@ model FeaturedCategoryItem {
   featuredCategoriesId String   @map("featured_categories_id")
   title                String
   description          String?
-  imageUrl             String   @map("image_url")
+  mediaAssetId         String?  @map("media_asset_id")
   slug                 String?  @map("link_url")
   sortOrder            Int      @map("sort_order")
   isActive             Boolean  @default(true) @map("is_active")
@@ -142,6 +147,7 @@ model FeaturedCategoryItem {
   updatedAt            DateTime @updatedAt @map("updated_at")
 
   featuredCategories FeaturedCategories @relation(fields: [featuredCategoriesId], references: [id], onDelete: Cascade)
+  mediaAsset         MediaAsset?        @relation(fields: [mediaAssetId], references: [id])
 
   @@index([featuredCategoriesId, sortOrder])
   @@map("featured_category_items")
@@ -152,7 +158,7 @@ model PromoBanner {
   pageSectionId String   @unique @map("page_section_id")
   title         String
   description   String?
-  imageUrl      String   @map("image_url")
+  mediaAssetId  String?  @map("media_asset_id")
   buttonText    String?  @map("button_text")
   buttonLink    String?  @map("button_link")
   isActive      Boolean  @default(true) @map("is_active")
@@ -162,6 +168,7 @@ model PromoBanner {
   updatedAt     DateTime @updatedAt @map("updated_at")
 
   pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+  mediaAsset  MediaAsset? @relation(fields: [mediaAssetId], references: [id])
 
   @@map("promo_banners")
 }
@@ -189,7 +196,7 @@ model TestimonialItem {
   content        String
   authorName     String   @map("author_name")
   authorTitle    String?  @map("author_title")
-  authorImage    String?  @map("author_image_url")
+  mediaAssetId   String?  @map("author_media_asset_id")
   rating         Int?     @default(5)
   sortOrder      Int      @map("sort_order")
   isActive       Boolean  @default(true) @map("is_active")
@@ -197,6 +204,7 @@ model TestimonialItem {
   updatedAt      DateTime @updatedAt @map("updated_at")
 
   testimonials Testimonials @relation(fields: [testimonialsId], references: [id], onDelete: Cascade)
+  mediaAsset   MediaAsset?  @relation(fields: [mediaAssetId], references: [id])
 
   @@index([testimonialsId, sortOrder])
   @@map("testimonial_items")
@@ -213,7 +221,7 @@ model ContentBlock {
   title         String
   subtitle      String?
   content       String        @db.Text
-  imageUrl      String?       @map("image_url")
+  mediaAssetId  String?       @map("media_asset_id")
   imagePosition ImagePosition @default(Left) @map("image_position")
   buttonText    String?       @map("button_text")
   buttonUrl     String?       @map("button_url")
@@ -224,25 +232,27 @@ model ContentBlock {
   updatedAt     DateTime      @updatedAt @map("updated_at")
 
   pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+  mediaAsset  MediaAsset? @relation(fields: [mediaAssetId], references: [id])
 
   @@map("content_blocks")
 }
 
 model CtaSection {
-  id                 String   @id @default(uuid())
-  pageSectionId      String   @unique @map("page_section_id")
-  title              String
-  description        String?
-  buttonText         String?  @map("button_text")
-  buttonUrl          String?  @map("button_url")
-  backgroundImageUrl String?  @map("background_image_url")
-  isActive           Boolean  @default(true) @map("is_active")
-  createdBy          String   @map("created_by")
-  updatedBy          String?  @map("updated_by")
-  createdAt          DateTime @default(now()) @map("created_at")
-  updatedAt          DateTime @updatedAt @map("updated_at")
+  id            String   @id @default(uuid())
+  pageSectionId String   @unique @map("page_section_id")
+  title         String
+  description   String?
+  buttonText    String?  @map("button_text")
+  buttonUrl     String?  @map("button_url")
+  mediaAssetId  String?  @map("background_media_asset_id")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdBy     String   @map("created_by")
+  updatedBy     String?  @map("updated_by")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
 
   pageSection PageSection @relation(fields: [pageSectionId], references: [id], onDelete: Cascade)
+  mediaAsset  MediaAsset? @relation(fields: [mediaAssetId], references: [id])
 
   @@map("cta_sections")
 }
@@ -281,27 +291,29 @@ model FaqItem {
 }
 
 model SeoMetadata {
-  id                 String   @id @default(uuid())
-  pageId             String   @unique @map("page_id")
-  metaTitle          String?  @map("meta_title")
-  metaDescription    String?  @map("meta_description")
-  metaKeywords       String?  @map("meta_keywords")
-  ogTitle            String?  @map("og_title")
-  ogDescription      String?  @map("og_description")
-  ogImage            String?  @map("og_image_url")
-  twitterCard        String?  @map("twitter_card")
-  twitterTitle       String?  @map("twitter_title")
-  twitterDescription String?  @map("twitter_description")
-  twitterImage       String?  @map("twitter_image_url")
-  canonicalUrl       String?  @map("canonical_url")
-  noIndex            Boolean  @default(false) @map("no_index")
-  noFollow           Boolean  @default(false) @map("no_follow")
-  createdBy          String   @map("created_by")
-  updatedBy          String?  @map("updated_by")
-  createdAt          DateTime @default(now()) @map("created_at")
-  updatedAt          DateTime @updatedAt @map("updated_at")
+  id                  String   @id @default(uuid())
+  pageId              String   @unique @map("page_id")
+  metaTitle           String?  @map("meta_title")
+  metaDescription     String?  @map("meta_description")
+  metaKeywords        String?  @map("meta_keywords")
+  ogTitle             String?  @map("og_title")
+  ogDescription       String?  @map("og_description")
+  ogMediaAssetId      String?  @map("og_media_asset_id")
+  twitterCard         String?  @map("twitter_card")
+  twitterTitle        String?  @map("twitter_title")
+  twitterDescription  String?  @map("twitter_description")
+  twitterMediaAssetId String?  @map("twitter_media_asset_id")
+  canonicalUrl        String?  @map("canonical_url")
+  noIndex             Boolean  @default(false) @map("no_index")
+  noFollow            Boolean  @default(false) @map("no_follow")
+  createdBy           String   @map("created_by")
+  updatedBy           String?  @map("updated_by")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
 
-  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  page         Page        @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  ogImage      MediaAsset? @relation("SeoMetadataOgImage", fields: [ogMediaAssetId], references: [id])
+  twitterImage MediaAsset? @relation("SeoMetadataTwitterImage", fields: [twitterMediaAssetId], references: [id])
 
   @@map("seo_metadata")
 }
@@ -353,4 +365,36 @@ model MenuItem {
   @@index([menuId, sortOrder], map: "idx_menu_items_menu_id_sort_order")
   @@index([menuId, parentId, sortOrder], map: "idx_menu_items_menu_id_parent_id_sort_order")
   @@map("menu_items")
+}
+
+model MediaAsset {
+  id           String   @id @default(uuid())
+  filename     String
+  originalName String   @map("original_name")
+  mimetype     String
+  size         Int
+  url          String
+  key          String?
+  provider     String   @default("local")
+  width        Int?
+  height       Int?
+  blurHash     String?  @map("blur_hash")
+  altText      String?  @map("alt_text")
+  metadata     Json?    @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Relations to other models
+  users                 User[]
+  heroBannersDesktop    HeroBanner[]           @relation("HeroBannerDesktopImage")
+  heroBannersMobile     HeroBanner[]           @relation("HeroBannerMobileImage")
+  featuredCategoryItems FeaturedCategoryItem[]
+  promoBanners          PromoBanner[]
+  testimonialItems      TestimonialItem[]
+  contentBlocks         ContentBlock[]
+  ctaSections           CtaSection[]
+  seoMetadataOg         SeoMetadata[]          @relation("SeoMetadataOgImage")
+  seoMetadataTwitter    SeoMetadata[]          @relation("SeoMetadataTwitterImage")
+
+  @@map("media_assets")
 }
