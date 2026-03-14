@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const HeroBannerDtoSchema = z.object({
-  id: z.string().uuid(),
-  pageSectionId: z.string().uuid(),
+  id: z.uuid(),
+  pageSectionId: z.uuid(),
   title: z.string(),
   subtitle: z.string().nullable(),
   desktopImage: z.string(),
@@ -19,9 +19,9 @@ export const HeroBannerDtoSchema = z.object({
 export type HeroBannerDto = z.infer<typeof HeroBannerDtoSchema>;
 
 export const HeroBannerIdParamsSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
 });
 
 export const PageSectionIdParamsSchema = z.object({
-  pageSectionId: z.string().uuid(),
+  pageSectionId: z.uuid(),
 });

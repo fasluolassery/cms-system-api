@@ -100,7 +100,7 @@ model HeroBanner {
   pageSectionId       String   @unique @map("page_section_id")
   title               String
   subtitle            String?
-  desktopMediaAssetId String?  @map("desktop_media_asset_id")
+  desktopMediaAssetId String  @map("desktop_media_asset_id")
   mobileMediaAssetId  String?  @map("mobile_media_asset_id")
   buttonText          String?  @map("button_text")
   buttonUrl           String?  @map("button_url")
