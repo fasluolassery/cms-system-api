@@ -34,12 +34,19 @@ export class HeroBannerService implements IHeroBannerService {
       throw new ConflictError(ResponseMessages.HERO_BANNER.ALREADY_EXISTS);
     }
 
-    const { pageSectionId, ...bannerData } = data;
+    const { pageSectionId, desktopImage, mobileImage, ...bannerData } = data;
 
     const createInput: Prisma.HeroBannerCreateInput = {
       ...excludeUndefined(bannerData),
       createdBy: userId,
       pageSection: { connect: { id: pageSectionId } },
+      desktopImage: { connect: { id: desktopImage } },
+
+      ...(mobileImage && {
+        mobileImage: {
+          connect: { id: mobileImage },
+        },
+      }),
     } as Prisma.HeroBannerCreateInput;
 
     const banner = await this.heroBannerRepository.create(createInput);
@@ -73,9 +80,22 @@ export class HeroBannerService implements IHeroBannerService {
       throw new NotFoundError(ResponseMessages.HERO_BANNER.BANNER_NOT_FOUND);
     }
 
+    const { mobileImage, desktopImage } = data;
+
     const updateInput: Prisma.HeroBannerUpdateInput = {
       ...excludeUndefined(data),
       updatedBy: userId,
+      ...(desktopImage && {
+        desktopImage: {
+          connect: { id: desktopImage },
+        },
+
+        ...(mobileImage && {
+          mobileImage: {
+            connect: { id: mobileImage },
+          },
+        }),
+      }),
     } as Prisma.HeroBannerUpdateInput;
 
     const updatedBanner = await this.heroBannerRepository.update(id, updateInput);

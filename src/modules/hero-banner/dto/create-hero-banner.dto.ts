@@ -5,10 +5,10 @@ export const CreateHeroBannerSchema = z
     pageSectionId: z.uuid({ message: "Invalid page section ID" }),
     title: z.string().min(1, "Title is required"),
     subtitle: z.string().optional(),
-    desktopImage: z.string().url({ message: "Invalid desktop image URL" }),
-    mobileImage: z.string().url({ message: "Invalid mobile image URL" }).optional(),
+    desktopImage: z.uuid({ message: "Invalid desktop image id" }),
+    mobileImage: z.uuid({ message: "Invalid mobile image id" }).optional(),
     buttonText: z.string().optional(),
-    buttonUrl: z.string().url({ message: "Invalid button URL" }).optional(),
+    buttonUrl: z.url({ message: "Invalid button URL" }).optional(),
     isActive: z.boolean().default(true),
   })
   .refine(
