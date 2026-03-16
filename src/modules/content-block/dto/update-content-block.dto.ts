@@ -4,7 +4,7 @@ export const UpdateContentBlockSchema = z.object({
   title: z.string().min(1).optional(),
   subtitle: z.string().optional(),
   content: z.string().min(1).optional(),
-  imageUrl: z.string().url().optional(),
+  mediaAssetId: z.string().uuid().optional(),
   imagePosition: z.enum(["Left", "Right"]).optional(),
   buttonText: z.string().optional(),
   buttonUrl: z.string().url().optional(),

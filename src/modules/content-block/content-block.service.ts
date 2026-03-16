@@ -30,12 +30,13 @@ export class ContentBlockService implements IContentBlockService {
       throw new ConflictError(ResponseMessages.CONTENT_BLOCK.ALREADY_EXISTS);
     }
 
-    const { pageSectionId, ...blockData } = data;
+    const { pageSectionId, mediaAssetId, ...blockData } = data;
 
     const createInput: Prisma.ContentBlockCreateInput = {
       ...excludeUndefined(blockData),
       createdBy: userId,
       pageSection: { connect: { id: pageSectionId } },
+      ...(mediaAssetId && { mediaAsset: { connect: { id: mediaAssetId } } }),
     } as Prisma.ContentBlockCreateInput;
 
     const created = await this.repo.create(createInput);
@@ -64,9 +65,14 @@ export class ContentBlockService implements IContentBlockService {
       throw new NotFoundError(ResponseMessages.CONTENT_BLOCK.BLOCK_NOT_FOUND);
     }
 
+    const { mediaAssetId, ...blockData } = data;
+
     const updateInput: Prisma.ContentBlockUpdateInput = {
-      ...excludeUndefined(data),
+      ...excludeUndefined(blockData),
       updatedBy: userId,
+      ...(mediaAssetId !== undefined && {
+        mediaAsset: mediaAssetId ? { connect: { id: mediaAssetId } } : { disconnect: true },
+      }),
     } as Prisma.ContentBlockUpdateInput;
 
     const updated = await this.repo.update(id, updateInput);

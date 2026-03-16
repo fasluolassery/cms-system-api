@@ -6,7 +6,7 @@ export const ContentBlockDtoSchema = z.object({
   title: z.string(),
   subtitle: z.string().nullable(),
   content: z.string(),
-  imageUrl: z.string().nullable(),
+  mediaAssetId: z.string().nullable(),
   imagePosition: z.enum(["Left", "Right"]),
   buttonText: z.string().nullable(),
   buttonUrl: z.string().nullable(),
