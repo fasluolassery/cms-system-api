@@ -90,8 +90,10 @@ export class TestimonialsService implements ITestimonialsService {
             authorName: itemData.authorName ?? existingItem?.authorName,
             authorTitle:
               itemData.authorTitle !== undefined ? itemData.authorTitle : existingItem?.authorTitle,
-            authorImage:
-              itemData.authorImage !== undefined ? itemData.authorImage : existingItem?.authorImage,
+            mediaAssetId:
+              itemData.mediaAssetId !== undefined
+                ? itemData.mediaAssetId
+                : existingItem?.mediaAssetId,
             rating: itemData.rating !== undefined ? itemData.rating : existingItem?.rating,
             sortOrder: itemData.sortOrder ?? existingItem?.sortOrder,
             isActive: itemData.isActive !== undefined ? itemData.isActive : existingItem?.isActive,

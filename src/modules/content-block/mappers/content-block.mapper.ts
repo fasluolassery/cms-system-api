@@ -8,7 +8,7 @@ export const mapToContentBlockDto = (block: ContentBlock): ContentBlockDto => {
     title: block.title,
     subtitle: block.subtitle,
     content: block.content,
-    imageUrl: block.imageUrl,
+    imageUrl: block.mediaAssetId,
     imagePosition: block.imagePosition as "Left" | "Right",
     buttonText: block.buttonText,
     buttonUrl: block.buttonUrl,

@@ -37,17 +37,18 @@ export class SeoMetadataService implements ISeoMetadataService {
       metaKeywords: data.metaKeywords ?? null,
       ogTitle: data.ogTitle ?? null,
       ogDescription: data.ogDescription ?? null,
-      ogImage: data.ogImage ?? null,
       twitterCard: data.twitterCard ?? null,
       twitterTitle: data.twitterTitle ?? null,
       twitterDescription: data.twitterDescription ?? null,
-      twitterImage: data.twitterImage ?? null,
       canonicalUrl: data.canonicalUrl ?? null,
       noIndex: data.noIndex ?? false,
       noFollow: data.noFollow ?? false,
       createdBy: userId,
       updatedBy: userId,
     };
+
+    if (data.ogImage) createInput.ogImage = { connect: { id: data.ogImage } };
+    if (data.twitterImage) createInput.twitterImage = { connect: { id: data.twitterImage } };
 
     const created = await this.seoMetadataRepository.create(createInput);
     return mapToSeoMetadataDto(created);
@@ -99,17 +100,18 @@ export class SeoMetadataService implements ISeoMetadataService {
         metaKeywords: data.metaKeywords,
         ogTitle: data.ogTitle,
         ogDescription: data.ogDescription,
-        ogImage: data.ogImage,
         twitterCard: data.twitterCard,
         twitterTitle: data.twitterTitle,
         twitterDescription: data.twitterDescription,
-        twitterImage: data.twitterImage,
         canonicalUrl: data.canonicalUrl,
         noIndex: data.noIndex,
         noFollow: data.noFollow,
       }),
       updatedBy: userId,
     } as Prisma.SeoMetadataUpdateInput;
+
+    if (data.ogImage) updateInput.ogImage = { connect: { id: data.ogImage } };
+    if (data.twitterImage) updateInput.twitterImage = { connect: { id: data.twitterImage } };
 
     const updated = await this.seoMetadataRepository.update(id, updateInput);
     return mapToSeoMetadataDto(updated);
