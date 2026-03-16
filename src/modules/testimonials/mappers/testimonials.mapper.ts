@@ -8,7 +8,7 @@ export const mapToTestimonialItemDto = (item: TestimonialItem): TestimonialItemD
     content: item.content,
     authorName: item.authorName,
     authorTitle: item.authorTitle,
-    authorImage: item.authorImage,
+    mediaAssetId: item.mediaAssetId,
     rating: item.rating,
     sortOrder: item.sortOrder,
     isActive: item.isActive,

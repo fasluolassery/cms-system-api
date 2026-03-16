@@ -47,7 +47,7 @@ export class MediaController implements IMediaController {
 
   async updateMetadata(req: Request, res: Response): Promise<void> {
     const id = req.params.id as string;
-    const { altText } = req.body;
+    const { altText } = req.body as { altText?: string };
     const asset = await this.mediaService.updateMetadata(id, altText as string);
     sendSuccess(res, ResponseMessages.MEDIA.UPDATE_SUCCESS, asset);
   }

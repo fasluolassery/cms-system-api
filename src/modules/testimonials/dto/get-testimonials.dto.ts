@@ -6,7 +6,7 @@ export const TestimonialItemDtoSchema = z.object({
   content: z.string(),
   authorName: z.string(),
   authorTitle: z.string().nullable(),
-  authorImage: z.string().nullable(),
+  mediaAssetId: z.string().nullable(),
   rating: z.number().nullable(),
   sortOrder: z.number(),
   isActive: z.boolean(),

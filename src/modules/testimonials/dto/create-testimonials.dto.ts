@@ -4,7 +4,7 @@ export const CreateTestimonialItemSchema = z.object({
   content: z.string().min(1, "Testimonial content is required"),
   authorName: z.string().min(1, "Author name is required"),
   authorTitle: z.string().optional(),
-  authorImage: z.string().url("Invalid author image URL").optional(),
+  mediaAssetId: z.string().uuid("Invalid media asset ID").optional(),
   rating: z.number().int().min(1).max(5).default(5),
   sortOrder: z.number().int().min(0),
   isActive: z.boolean().default(true),

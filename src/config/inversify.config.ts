@@ -95,7 +95,11 @@ import type {
   ISeoMetadataService,
 } from "../modules/seo-metadata/interfaces";
 import type { IMenuController, IMenuRepository, IMenuService } from "../modules/menu/interfaces";
-import type { IMediaController, IMediaRepository, IMediaService } from "../modules/media/interfaces";
+import type {
+  IMediaController,
+  IMediaRepository,
+  IMediaService,
+} from "../modules/media/interfaces";
 
 const container = new Container();
 
