@@ -30,12 +30,13 @@ export class PromoBannerService implements IPromoBannerService {
       throw new ConflictError(ResponseMessages.PROMO_BANNER.ALREADY_EXISTS);
     }
 
-    const { pageSectionId, ...bannerData } = data;
+    const { pageSectionId, imageUrl, ...bannerData } = data;
 
     const createInput: Prisma.PromoBannerCreateInput = {
       ...excludeUndefined(bannerData),
       createdBy: userId,
       pageSection: { connect: { id: pageSectionId } },
+      mediaAsset: { connect: { id: imageUrl } },
     } as Prisma.PromoBannerCreateInput;
 
     const created = await this.repo.create(createInput);
@@ -67,6 +68,7 @@ export class PromoBannerService implements IPromoBannerService {
     const updateInput: Prisma.PromoBannerUpdateInput = {
       ...excludeUndefined(data),
       updatedBy: userId,
+      mediaAsset: { connect: { id: data.imageUrl ? data.imageUrl : existing.mediaAssetId } },
     } as Prisma.PromoBannerUpdateInput;
 
     const updated = await this.repo.update(id, updateInput);

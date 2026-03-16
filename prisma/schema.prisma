@@ -158,7 +158,7 @@ model PromoBanner {
   pageSectionId String   @unique @map("page_section_id")
   title         String
   description   String?
-  mediaAssetId  String?  @map("media_asset_id")
+  mediaAssetId  String  @map("media_asset_id")
   buttonText    String?  @map("button_text")
   buttonLink    String?  @map("button_link")
   isActive      Boolean  @default(true) @map("is_active")
