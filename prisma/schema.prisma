@@ -139,7 +139,7 @@ model FeaturedCategoryItem {
   featuredCategoriesId String   @map("featured_categories_id")
   title                String
   description          String?
-  mediaAssetId         String?  @map("media_asset_id")
+  mediaAssetId         String  @map("media_asset_id")
   slug                 String?  @map("link_url")
   sortOrder            Int      @map("sort_order")
   isActive             Boolean  @default(true) @map("is_active")
@@ -149,7 +149,7 @@ model FeaturedCategoryItem {
   featuredCategories FeaturedCategories @relation(fields: [featuredCategoriesId], references: [id], onDelete: Cascade)
   mediaAsset         MediaAsset?        @relation(fields: [mediaAssetId], references: [id])
 
-  @@index([featuredCategoriesId, sortOrder])
+  @@unique([featuredCategoriesId, sortOrder])
   @@map("featured_category_items")
 }
 

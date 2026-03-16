@@ -2,7 +2,7 @@ import { z } from "zod";
 import { CreateFeaturedCategoryItemSchema } from "./create-featured-categories.dto";
 
 export const UpdateFeaturedCategoryItemSchema = CreateFeaturedCategoryItemSchema.partial().extend({
-  id: z.string().uuid().optional(),
+  id: z.uuid().optional(),
 });
 
 export const UpdateFeaturedCategoriesSchema = z.object({

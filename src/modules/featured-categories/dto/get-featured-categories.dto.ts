@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const FeaturedCategoryItemDtoSchema = z.object({
-  id: z.string().uuid(),
-  featuredCategoriesId: z.string().uuid(),
+  id: z.uuid(),
+  featuredCategoriesId: z.uuid(),
   title: z.string(),
   description: z.string().nullable(),
-  imageUrl: z.string(),
+  imageUrl: z.uuid(),
   slug: z.string().nullable(),
   sortOrder: z.number(),
   isActive: z.boolean(),
@@ -14,8 +14,8 @@ export const FeaturedCategoryItemDtoSchema = z.object({
 });
 
 export const FeaturedCategoriesDtoSchema = z.object({
-  id: z.string().uuid(),
-  pageSectionId: z.string().uuid(),
+  id: z.uuid(),
+  pageSectionId: z.uuid(),
   title: z.string(),
   subtitle: z.string().nullable(),
   isActive: z.boolean(),

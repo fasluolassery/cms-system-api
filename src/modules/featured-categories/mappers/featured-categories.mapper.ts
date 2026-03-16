@@ -9,7 +9,7 @@ export const mapToFeaturedCategoryItemDto = (
     featuredCategoriesId: item.featuredCategoriesId,
     title: item.title,
     description: item.description,
-    imageUrl: item.imageUrl,
+    imageUrl: item.mediaAssetId,
     slug: item.slug,
     sortOrder: item.sortOrder,
     isActive: item.isActive,
