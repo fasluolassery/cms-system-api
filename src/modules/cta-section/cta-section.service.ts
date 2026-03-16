@@ -30,12 +30,13 @@ export class CtaSectionService implements ICtaSectionService {
       throw new ConflictError(ResponseMessages.CTA_SECTION.ALREADY_EXISTS);
     }
 
-    const { pageSectionId, ...sectionData } = data;
+    const { pageSectionId, mediaAssetId, ...sectionData } = data;
 
     const createInput: Prisma.CtaSectionCreateInput = {
       ...excludeUndefined(sectionData),
       createdBy: userId,
       pageSection: { connect: { id: pageSectionId } },
+      ...(mediaAssetId && { mediaAsset: { connect: { id: mediaAssetId } } }),
     } as Prisma.CtaSectionCreateInput;
 
     const created = await this.repo.create(createInput);
@@ -64,9 +65,14 @@ export class CtaSectionService implements ICtaSectionService {
       throw new NotFoundError(ResponseMessages.CTA_SECTION.SECTION_NOT_FOUND);
     }
 
+    const { mediaAssetId, ...sectionData } = data;
+
     const updateInput: Prisma.CtaSectionUpdateInput = {
-      ...excludeUndefined(data),
+      ...excludeUndefined(sectionData),
       updatedBy: userId,
+      ...(mediaAssetId !== undefined && {
+        mediaAsset: mediaAssetId ? { connect: { id: mediaAssetId } } : { disconnect: true },
+      }),
     } as Prisma.CtaSectionUpdateInput;
 
     const updated = await this.repo.update(id, updateInput);

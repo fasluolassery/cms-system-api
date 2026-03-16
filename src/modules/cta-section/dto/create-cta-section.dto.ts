@@ -6,7 +6,7 @@ export const CreateCtaSectionSchema = z.object({
   description: z.string().optional(),
   buttonText: z.string().optional(),
   buttonUrl: z.string().url("Invalid button URL").optional(),
-  backgroundImageUrl: z.string().url("Invalid background image URL").optional(),
+  mediaAssetId: z.string().uuid("Invalid media asset ID").optional(),
   isActive: z.boolean().default(true),
 });
 
