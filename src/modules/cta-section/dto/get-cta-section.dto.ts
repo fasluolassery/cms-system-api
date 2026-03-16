@@ -7,7 +7,7 @@ export const CtaSectionDtoSchema = z.object({
   description: z.string().nullable(),
   buttonText: z.string().nullable(),
   buttonUrl: z.string().nullable(),
-  backgroundImageUrl: z.string().nullable(),
+  mediaAssetId: z.string().nullable(),
   isActive: z.boolean(),
   createdBy: z.string(),
   updatedBy: z.string().nullable(),

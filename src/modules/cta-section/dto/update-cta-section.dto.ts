@@ -5,7 +5,7 @@ export const UpdateCtaSectionSchema = z.object({
   description: z.string().optional(),
   buttonText: z.string().optional(),
   buttonUrl: z.string().url().optional(),
-  backgroundImageUrl: z.string().url().optional(),
+  mediaAssetId: z.string().uuid().optional(),
   isActive: z.boolean().optional(),
 });
 
