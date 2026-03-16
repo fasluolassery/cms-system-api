@@ -1,4 +1,4 @@
-                    import { inject, injectable } from "inversify";
+import { inject, injectable } from "inversify";
 import { ResponseMessages, TYPES } from "../../constants";
 import { CreateTestimonialsDto, TestimonialsDto, UpdateTestimonialsDto } from "./dto";
 import { ITestimonialsRepository, ITestimonialsService } from "./interfaces";
@@ -91,7 +91,9 @@ export class TestimonialsService implements ITestimonialsService {
             authorTitle:
               itemData.authorTitle !== undefined ? itemData.authorTitle : existingItem?.authorTitle,
             mediaAssetId:
-              itemData.mediaAssetId !== undefined ? itemData.mediaAssetId : existingItem?.mediaAssetId,
+              itemData.mediaAssetId !== undefined
+                ? itemData.mediaAssetId
+                : existingItem?.mediaAssetId,
             rating: itemData.rating !== undefined ? itemData.rating : existingItem?.rating,
             sortOrder: itemData.sortOrder ?? existingItem?.sortOrder,
             isActive: itemData.isActive !== undefined ? itemData.isActive : existingItem?.isActive,
