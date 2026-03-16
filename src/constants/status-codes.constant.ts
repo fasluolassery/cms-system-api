@@ -99,6 +99,9 @@ export const ResponseMessages = {
     CATEGORIES_NOT_FOUND: "Featured categories not found",
     ALREADY_EXISTS: "Featured categories already exist for this page section",
     INVALID_SECTION_TYPE: "The specified page section is not of type FeaturedCategories",
+    DUPLICATE_SORT_ORDER: "Invalid sort order for the items",
+    ITEM_REQUIRED: "item required",
+    ITEMS_REQUIRED: "Each category item must have title, imageUrl, and sortOrder",
   },
   PROMO_BANNER: {
     BANNER_CREATED_SUCCESS: "Promo banner created successfully",

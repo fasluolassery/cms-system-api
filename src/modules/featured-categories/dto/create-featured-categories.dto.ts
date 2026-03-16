@@ -3,14 +3,14 @@ import { z } from "zod";
 export const CreateFeaturedCategoryItemSchema = z.object({
   title: z.string().min(1, "Item title is required"),
   description: z.string().optional(),
-  imageUrl: z.string().url("Invalid image URL"),
+  imageUrl: z.uuid("Invalid image ID"),
   slug: z.string().optional(),
   sortOrder: z.number().int().min(0),
   isActive: z.boolean().default(true),
 });
 
 export const CreateFeaturedCategoriesSchema = z.object({
-  pageSectionId: z.string().uuid("Invalid page section ID"),
+  pageSectionId: z.uuid("Invalid page section ID"),
   title: z.string().min(1, "Title is required"),
   subtitle: z.string().optional(),
   isActive: z.boolean().default(true),

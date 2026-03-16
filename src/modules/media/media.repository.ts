@@ -15,6 +15,16 @@ export class MediaRepository implements IMediaRepository {
     return this._prisma.mediaAsset.findUnique({ where: { id } });
   }
 
+  async findManyByIds(ids: string[]): Promise<MediaAsset[]> {
+    return this._prisma.mediaAsset.findMany({
+      where: {
+        id: {
+          in: ids,
+        },
+      },
+    });
+  }
+
   async findAll(params: {
     skip?: number;
     take?: number;

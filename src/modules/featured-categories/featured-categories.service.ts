@@ -10,13 +10,15 @@ import { NotFoundError, ConflictError, BadRequestError } from "../../shared/erro
 import { mapToFeaturedCategoriesDto } from "./mappers/featured-categories.mapper";
 import { IPageSectionRepository } from "../page-section/interfaces";
 import { excludeUndefined } from "../../shared/utils";
-import { Prisma } from "@prisma/client";
+import { PageSectionType, Prisma } from "@prisma/client";
+import { IMediaRepository } from "../media/interfaces";
 
 @injectable()
 export class FeaturedCategoriesService implements IFeaturedCategoriesService {
   constructor(
     @inject(TYPES.FeaturedCategoriesRepository) private repo: IFeaturedCategoriesRepository,
     @inject(TYPES.PageSectionRepository) private pageSectionRepo: IPageSectionRepository,
+    @inject(TYPES.MediaRepository) private mediaAssetRepo: IMediaRepository,
   ) {}
 
   async create(data: CreateFeaturedCategoriesDto, userId: string): Promise<FeaturedCategoriesDto> {
@@ -25,7 +27,7 @@ export class FeaturedCategoriesService implements IFeaturedCategoriesService {
       throw new NotFoundError(ResponseMessages.PAGE_SECTION.SECTION_NOT_FOUND);
     }
 
-    if (pageSection.type !== "FeaturedCategories") {
+    if (pageSection.type !== PageSectionType.FeaturedCategories) {
       throw new BadRequestError(ResponseMessages.FEATURED_CATEGORIES.INVALID_SECTION_TYPE);
     }
 
@@ -36,17 +38,42 @@ export class FeaturedCategoriesService implements IFeaturedCategoriesService {
 
     const { pageSectionId, items, ...categoriesData } = data;
 
+    // 4. Prevent duplicate sortOrder inside request
+    const sortOrders = items.map((item) => item.sortOrder);
+    const uniqueSortOrders = new Set(sortOrders);
+
+    if (uniqueSortOrders.size !== sortOrders.length) {
+      throw new BadRequestError(ResponseMessages.FEATURED_CATEGORIES.DUPLICATE_SORT_ORDER);
+    }
+
+    // Ensure media assets exist
+    const mediaIds = items.map((item) => item.imageUrl);
+    const uniqueMediaIds = [...new Set(mediaIds)];
+
+    const mediaAssets = await this.mediaAssetRepo.findManyByIds(uniqueMediaIds);
+
+    if (mediaAssets.length !== uniqueMediaIds.length) {
+      throw new NotFoundError(ResponseMessages.MEDIA.NOT_FOUND);
+    }
+
     const createInput: Prisma.FeaturedCategoriesCreateInput = {
       ...excludeUndefined(categoriesData),
       createdBy: userId,
       pageSection: { connect: { id: pageSectionId } },
       items: {
-        create: items.map(
-          (item) =>
-            excludeUndefined(
-              item,
-            ) as Prisma.FeaturedCategoryItemCreateWithoutFeaturedCategoriesInput,
-        ),
+        create: items.map((item) => {
+          const { imageUrl, ...rest } = item;
+
+          return {
+            ...excludeUndefined(rest),
+
+            mediaAsset: {
+              connect: {
+                id: imageUrl,
+              },
+            },
+          };
+        }),
       },
     } as Prisma.FeaturedCategoriesCreateInput;
 
@@ -81,39 +108,58 @@ export class FeaturedCategoriesService implements IFeaturedCategoriesService {
     }
 
     const { items, ...categoriesData } = data;
-
     const updateInput: Prisma.FeaturedCategoriesUpdateInput = {
-      ...excludeUndefined(categoriesData),
       updatedBy: userId,
-    } as Prisma.FeaturedCategoriesUpdateInput;
+    };
 
+    // ---- explicit field mapping (safe for exactOptionalPropertyTypes)
+    if (categoriesData.title !== undefined) updateInput.title = categoriesData.title;
+    if (categoriesData.subtitle !== undefined) updateInput.subtitle = categoriesData.subtitle;
+    if (categoriesData.isActive !== undefined) updateInput.isActive = categoriesData.isActive;
+
+    // ---- items handling
     if (items) {
+      if (items.length === 0) {
+        throw new BadRequestError(ResponseMessages.FEATURED_CATEGORIES.ITEM_REQUIRED);
+      }
+
+      const sortOrders = items.map((i) => i.sortOrder);
+      const uniqueSortOrders = new Set(sortOrders);
+
+      if (uniqueSortOrders.size !== sortOrders.length) {
+        throw new BadRequestError(ResponseMessages.FEATURED_CATEGORIES.DUPLICATE_SORT_ORDER);
+      }
+
+      for (const item of items) {
+        if (!item.title || !item.imageUrl || item.sortOrder === undefined) {
+          throw new BadRequestError(ResponseMessages.FEATURED_CATEGORIES.ITEMS_REQUIRED);
+        }
+      }
+
+      const mediaIds = [...new Set(items.map((i) => i.imageUrl!))];
+      const mediaAssets = await this.mediaAssetRepo.findManyByIds(mediaIds);
+
+      if (mediaAssets.length !== mediaIds.length) {
+        throw new NotFoundError(ResponseMessages.MEDIA.NOT_FOUND);
+      }
+
+      const createItems: Prisma.FeaturedCategoryItemCreateWithoutFeaturedCategoriesInput[] =
+        items.map((item) => ({
+          title: item.title!,
+          description: item.description ?? null,
+          slug: item.slug ?? null,
+          sortOrder: item.sortOrder!,
+          isActive: item.isActive ?? true,
+          mediaAsset: {
+            connect: { id: item.imageUrl! },
+          },
+        }));
+
       updateInput.items = {
-        deleteMany: {}, // Delete all existing items
-        create: items.map((item) => {
-          const { id: itemId, ...itemData } = item;
-
-          // Find existing item to merge if ID provided
-          const existingItem = itemId ? existing.items.find((i) => i.id === itemId) : undefined;
-
-          const mergedItem = {
-            title: itemData.title ?? existingItem?.title,
-            imageUrl: itemData.imageUrl ?? existingItem?.imageUrl,
-            description:
-              itemData.description !== undefined ? itemData.description : existingItem?.description,
-            slug: itemData.slug !== undefined ? itemData.slug : existingItem?.slug,
-            sortOrder: itemData.sortOrder ?? existingItem?.sortOrder,
-            isActive: itemData.isActive !== undefined ? itemData.isActive : existingItem?.isActive,
-          };
-
-          if (!mergedItem.title || !mergedItem.imageUrl || mergedItem.sortOrder === undefined) {
-            throw new BadRequestError(
-              "Each category item must have title, imageUrl, and sortOrder",
-            );
-          }
-
-          return mergedItem as Prisma.FeaturedCategoryItemCreateWithoutFeaturedCategoriesInput;
-        }),
+        deleteMany: {
+          featuredCategoriesId: id,
+        },
+        create: createItems,
       };
     }
 

@@ -9,6 +9,7 @@ export interface IMediaRepository {
     where?: Prisma.MediaAssetWhereInput;
     orderBy?: Prisma.MediaAssetOrderByWithRelationInput;
   }): Promise<MediaAsset[]>;
+  findManyByIds(ids: string[]): Promise<MediaAsset[]>;
   count(where?: Prisma.MediaAssetWhereInput): Promise<number>;
   update(id: string, data: Prisma.MediaAssetUpdateInput): Promise<MediaAsset>;
   delete(id: string): Promise<MediaAsset>;
