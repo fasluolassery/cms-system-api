@@ -47,8 +47,12 @@ export class SeoMetadataService implements ISeoMetadataService {
       updatedBy: userId,
     };
 
-    if (data.ogImage) createInput.ogImage = { connect: { id: data.ogImage } };
-    if (data.twitterImage) createInput.twitterImage = { connect: { id: data.twitterImage } };
+    if (data.ogMediaAssetId) {
+      createInput.ogImage = { connect: { id: data.ogMediaAssetId } };
+    }
+    if (data.twitterMediaAssetId) {
+      createInput.twitterImage = { connect: { id: data.twitterMediaAssetId } };
+    }
 
     const created = await this.seoMetadataRepository.create(createInput);
     return mapToSeoMetadataDto(created);
@@ -93,25 +97,35 @@ export class SeoMetadataService implements ISeoMetadataService {
 
     this.ensureSeoConsistencyWithPageStatus(page.status, data.noIndex, data.noFollow);
 
+    const { ogMediaAssetId, twitterMediaAssetId, ...otherData } = data;
+
     const updateInput: Prisma.SeoMetadataUpdateInput = {
       ...excludeUndefined({
-        metaTitle: data.metaTitle,
-        metaDescription: data.metaDescription,
-        metaKeywords: data.metaKeywords,
-        ogTitle: data.ogTitle,
-        ogDescription: data.ogDescription,
-        twitterCard: data.twitterCard,
-        twitterTitle: data.twitterTitle,
-        twitterDescription: data.twitterDescription,
-        canonicalUrl: data.canonicalUrl,
-        noIndex: data.noIndex,
-        noFollow: data.noFollow,
+        metaTitle: otherData.metaTitle,
+        metaDescription: otherData.metaDescription,
+        metaKeywords: otherData.metaKeywords,
+        ogTitle: otherData.ogTitle,
+        ogDescription: otherData.ogDescription,
+        twitterCard: otherData.twitterCard,
+        twitterTitle: otherData.twitterTitle,
+        twitterDescription: otherData.twitterDescription,
+        canonicalUrl: otherData.canonicalUrl,
+        noIndex: otherData.noIndex,
+        noFollow: otherData.noFollow,
       }),
       updatedBy: userId,
     } as Prisma.SeoMetadataUpdateInput;
 
-    if (data.ogImage) updateInput.ogImage = { connect: { id: data.ogImage } };
-    if (data.twitterImage) updateInput.twitterImage = { connect: { id: data.twitterImage } };
+    if (ogMediaAssetId !== undefined) {
+      updateInput.ogImage = ogMediaAssetId
+        ? { connect: { id: ogMediaAssetId } }
+        : { disconnect: true };
+    }
+    if (twitterMediaAssetId !== undefined) {
+      updateInput.twitterImage = twitterMediaAssetId
+        ? { connect: { id: twitterMediaAssetId } }
+        : { disconnect: true };
+    }
 
     const updated = await this.seoMetadataRepository.update(id, updateInput);
     return mapToSeoMetadataDto(updated);
