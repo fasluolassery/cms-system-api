@@ -13,4 +13,4 @@ export const UpdateFaqSchema = z.object({
 });
 
 export type UpdateFaqDto = z.infer<typeof UpdateFaqSchema>;
-export type UpdateFaqItemDto = z.infer<typeof UpdateFaqSchema>;
+export type UpdateFaqItemDto = z.infer<typeof UpdateFaqItemSchema>;
