@@ -75,26 +75,26 @@ export class FaqService implements IFaqService {
     } as Prisma.FaqUpdateInput;
 
     if (items) {
+      const existingItemIds = existing.items.map((i) => i.id);
+      const incomingItemIds = items.filter((i) => i.id).map((i) => i.id as string);
+
+      // Items to delete (present in DB but not in request)
+      const itemIdsToDelete = existingItemIds.filter((id) => !incomingItemIds.includes(id));
+
       updateInput.items = {
-        deleteMany: {}, // Delete all existing items
-        create: items.map((item) => {
+        deleteMany: {
+          id: { in: itemIdsToDelete },
+        },
+        upsert: items.map((item) => {
           const { id: itemId, ...itemData } = item;
+          const createInput = excludeUndefined(itemData) as Prisma.FaqItemCreateWithoutFaqInput;
+          const updateInput = excludeUndefined(itemData) as Prisma.FaqItemUpdateWithoutFaqInput;
 
-          // Find existing item to merge if ID provided
-          const existingItem = itemId ? existing.items.find((i) => i.id === itemId) : undefined;
-
-          const mergedItem = {
-            question: itemData.question ?? existingItem?.question,
-            answer: itemData.answer ?? existingItem?.answer,
-            sortOrder: itemData.sortOrder ?? existingItem?.sortOrder,
-            isActive: itemData.isActive !== undefined ? itemData.isActive : existingItem?.isActive,
+          return {
+            where: { id: itemId || "" },
+            create: createInput,
+            update: updateInput,
           };
-
-          if (!mergedItem.question || !mergedItem.answer || mergedItem.sortOrder === undefined) {
-            throw new BadRequestError("Each FAQ item must have a question, answer, and sortOrder");
-          }
-
-          return mergedItem as Prisma.FaqItemCreateWithoutFaqInput;
         }),
       };
     }
