@@ -11,6 +11,7 @@ enum Role {
   ADMIN
   SUPER_ADMIN
   USER
+  GUEST
 }
 
 model User {
