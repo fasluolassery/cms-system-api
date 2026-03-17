@@ -24,6 +24,13 @@ export class AuthController implements IAuthController {
     sendSuccess(res, ResponseMessages.AUTH.LOGIN_SUCCESS, { user, accessToken }, StatusCodes.OK);
   }
 
+  async guestLogin(_req: Request, res: Response): Promise<void> {
+    const { user, accessToken, refreshToken } = await this.authService.guestLogin();
+    res.cookie("refreshToken", refreshToken, cookieOptions);
+
+    sendSuccess(res, ResponseMessages.AUTH.LOGIN_SUCCESS, { user, accessToken }, StatusCodes.OK);
+  }
+
   async refreshToken(req: Request, res: Response): Promise<void> {
     const refreshToken = req.cookies.refreshToken as string;
     const { accessToken, refreshToken: newRefreshToken } =

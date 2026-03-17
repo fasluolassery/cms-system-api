@@ -5,7 +5,7 @@ import type { Role } from "../../constants";
 
 export interface TokenPayload {
   id: string;
-  email: string;
+  email?: string;
   role: Role;
 }
 

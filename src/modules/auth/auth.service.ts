@@ -1,5 +1,5 @@
 import { injectable, inject } from "inversify";
-import { RegisterDto, LoginDto, LoginResult, AuthUserDto, RefreshTokenResult } from "./dtos";
+import { AuthUserDto, LoginDto, LoginResult, RefreshTokenResult, RegisterDto } from "./dtos";
 import { ConflictError, UnauthorizedError } from "../../shared/errors";
 import {
   comparePassword,
@@ -8,10 +8,12 @@ import {
   TokenPayload,
   verifyRefreshToken,
 } from "../../shared/utils";
-import { ResponseMessages, TYPES } from "../../constants";
+import { ResponseMessages, ROLES, TYPES } from "../../constants";
 import { IAuthService } from "./interfaces";
 import { IUserRepository } from "../user/interfaces";
 import { mapToAuthUserDto } from "./mappers/auth.mapper";
+import { mapGuestToAuthUserDto } from "./mappers/guest.mapper";
+import { v4 as uuidv4 } from "uuid";
 
 @injectable()
 export class AuthService implements IAuthService {
@@ -61,6 +63,21 @@ export class AuthService implements IAuthService {
     };
   }
 
+  async guestLogin(): Promise<LoginResult> {
+    const guestId = `guest_${uuidv4()}`;
+    const userDto = mapGuestToAuthUserDto(guestId);
+
+    const tokens = generateTokens({
+      id: guestId,
+      role: ROLES.GUEST,
+    });
+
+    return {
+      user: userDto,
+      ...tokens,
+    };
+  }
+
   async refreshToken(token: string): Promise<RefreshTokenResult> {
     if (!token) throw new UnauthorizedError(ResponseMessages.AUTH.REFRESH_TOKEN_REQUIRED);
 
@@ -69,6 +86,13 @@ export class AuthService implements IAuthService {
       payload = verifyRefreshToken(token);
     } catch {
       throw new UnauthorizedError(ResponseMessages.AUTH.INVALID_REFRESH_TOKEN);
+    }
+
+    if (payload.role === ROLES.GUEST) {
+      return generateTokens({
+        id: payload.id,
+        role: ROLES.GUEST,
+      });
     }
 
     const user = await this.userRepository.findById(payload.id);
@@ -86,6 +110,10 @@ export class AuthService implements IAuthService {
   }
 
   async getCurrentUser(userId: string): Promise<AuthUserDto> {
+    if (userId.startsWith("guest_")) {
+      return mapGuestToAuthUserDto(userId);
+    }
+
     const user = await this.userRepository.findById(userId);
     if (!user) throw new UnauthorizedError(ResponseMessages.AUTH.SESSION_INVALID);
     return mapToAuthUserDto(user);
