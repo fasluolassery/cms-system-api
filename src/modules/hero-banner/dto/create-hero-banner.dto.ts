@@ -1,5 +1,23 @@
 import { z } from "zod";
 
+const buttonLinkSchema = z
+  .string()
+  .trim()
+  .refine(
+    (value) => {
+      if (!value) {
+        return false;
+      }
+
+      if (value.startsWith("/")) {
+        return true;
+      }
+
+      return z.url().safeParse(value).success;
+    },
+    { message: "Button link must be a valid absolute URL or internal path" },
+  );
+
 export const CreateHeroBannerSchema = z
   .object({
     pageSectionId: z.uuid({ message: "Invalid page section ID" }),
@@ -8,7 +26,7 @@ export const CreateHeroBannerSchema = z
     desktopImage: z.uuid({ message: "Invalid desktop image id" }),
     mobileImage: z.uuid({ message: "Invalid mobile image id" }).optional(),
     buttonText: z.string().optional(),
-    buttonUrl: z.url({ message: "Invalid button URL" }).optional(),
+    buttonUrl: buttonLinkSchema.optional(),
     isActive: z.boolean().default(true),
   })
   .refine(
