@@ -1,4 +1,5 @@
 import { type Request, type Response, type NextFunction } from "express";
+import multer from "multer";
 import { AppError } from "../errors/app.error";
 import { StatusCodes, ResponseMessages, ErrorCodes } from "../../constants/status-codes.constant";
 import { ValidationError } from "../errors/validation.error";
@@ -28,6 +29,15 @@ export const errorHandlerMiddleware = (
     errorCode = err.errorCode;
     if (err instanceof ValidationError) {
       details = err.details;
+    }
+  } else if (err instanceof multer.MulterError) {
+    statusCode = StatusCodes.BAD_REQUEST;
+    errorCode = ErrorCodes.BAD_REQUEST;
+
+    if (err.code === "LIMIT_FILE_SIZE") {
+      message = "Image upload failed. Files must be 5MB or smaller.";
+    } else {
+      message = err.message;
     }
   } else if (err instanceof Error) {
     message = err.message;
