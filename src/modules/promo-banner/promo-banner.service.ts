@@ -65,10 +65,12 @@ export class PromoBannerService implements IPromoBannerService {
       throw new NotFoundError(ResponseMessages.PROMO_BANNER.BANNER_NOT_FOUND);
     }
 
+    const { imageUrl, ...bannerData } = data;
+
     const updateInput: Prisma.PromoBannerUpdateInput = {
-      ...excludeUndefined(data),
+      ...excludeUndefined(bannerData),
       updatedBy: userId,
-      mediaAsset: { connect: { id: data.imageUrl ? data.imageUrl : existing.mediaAssetId } },
+      mediaAsset: { connect: { id: imageUrl ? imageUrl : existing.mediaAssetId } },
     } as Prisma.PromoBannerUpdateInput;
 
     const updated = await this.repo.update(id, updateInput);
