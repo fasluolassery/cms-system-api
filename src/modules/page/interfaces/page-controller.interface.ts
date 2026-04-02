@@ -5,6 +5,7 @@ export interface IPageController {
   createPage(req: AuthRequest, res: Response): Promise<void>;
   getPageById(req: AuthRequest, res: Response): Promise<void>;
   getPageBySlug(req: AuthRequest, res: Response): Promise<void>;
+  searchPages(req: AuthRequest, res: Response): Promise<void>;
   getAllPages(req: AuthRequest, res: Response): Promise<void>;
   updatePage(req: AuthRequest, res: Response): Promise<void>;
   deletePage(req: AuthRequest, res: Response): Promise<void>;

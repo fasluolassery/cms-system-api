@@ -21,6 +21,12 @@ export class PageController implements IPageController {
     sendSuccess(res, ResponseMessages.PAGE.PAGES_FETCHED_SUCCESS, result, StatusCodes.OK);
   }
 
+  async searchPages(req: AuthRequest, res: Response): Promise<void> {
+    const q = (req.query.q as string) || (req.query.query as string) || "";
+    const result = await this.pageService.searchPages(q);
+    sendSuccess(res, ResponseMessages.PAGE.PAGES_FETCHED_SUCCESS, result, StatusCodes.OK);
+  }
+
   async getPageBySlug(req: AuthRequest, res: Response): Promise<void> {
     const slug = req.params.slug;
     const result = await this.pageService.getPageBySlug(slug as string);
