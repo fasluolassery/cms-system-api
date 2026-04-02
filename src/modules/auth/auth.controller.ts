@@ -7,6 +7,8 @@ import { cookieOptions } from "../../config/cookie.config";
 import { LoginDto, RegisterDto } from "./dtos";
 import { IAuthController, IAuthService } from "./interfaces";
 import { AuthRequest } from "../../shared/interfaces/auth-request.interface";
+import jwt from "jsonwebtoken";
+import { env } from "../../config";
 
 @injectable()
 export class AuthController implements IAuthController {
@@ -48,5 +50,15 @@ export class AuthController implements IAuthController {
   logout(_req: Request, res: Response): void {
     res.clearCookie("refreshToken", cookieOptions);
     sendSuccess(res, ResponseMessages.AUTH.LOGOUT_SUCCESS, null, StatusCodes.OK);
+  }
+
+  generatePreviewToken(req: AuthRequest, res: Response): void {
+    // Create a short-lived preview token for editors
+    const userId = req.user!.id;
+    const token = jwt.sign({ type: "preview", userId }, env.JWT_ACCESS_SECRET, {
+      expiresIn: "15m",
+    });
+
+    sendSuccess(res, "Preview token created", { previewToken: token }, StatusCodes.OK);
   }
 }
