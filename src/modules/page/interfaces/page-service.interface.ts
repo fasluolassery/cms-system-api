@@ -7,6 +7,7 @@ export interface IpageService {
   getPageById(pageId: string): Promise<Page>;
   getPageBySlug(slug: string): Promise<Page>;
   getAllPages(): Promise<Page[]>;
+  searchPages(query: string, limit?: number): Promise<Page[]>;
   updatePage(pageId: string, updateData: UpdatePageDto, updatedBy: string): Promise<Page>;
   deletePage(pageId: string): Promise<void>;
 }

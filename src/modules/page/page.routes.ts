@@ -33,6 +33,9 @@ pageRouter.get(
   pageController.getPageBySlug.bind(pageController),
 );
 
+// Public search endpoint for suggestions (title / slug)
+pageRouter.get("/search", pageController.searchPages.bind(pageController));
+
 pageRouter
   .route("/:pageId")
   .get(

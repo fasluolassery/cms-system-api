@@ -46,6 +46,20 @@ export class PageService implements IpageService {
     return await this.pageRepository.getAllPages();
   }
 
+  async searchPages(query: string, limit = 10): Promise<Page[]> {
+    const where: Prisma.PageWhereInput = query
+      ? {
+          OR: [
+            { title: { contains: query, mode: "insensitive" as Prisma.QueryMode } },
+            { slug: { contains: query, mode: "insensitive" as Prisma.QueryMode } },
+          ],
+        }
+      : {};
+
+    const pages = await this.pageRepository.getAllPages(where);
+    return pages.slice(0, limit);
+  }
+
   async getPageById(pageId: string): Promise<Page> {
     const page = await this.pageRepository.getPageById(pageId);
     if (!page) {
