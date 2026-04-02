@@ -34,4 +34,11 @@ authRouter.get(
 
 authRouter.post("/logout", asyncHandler(authController.logout.bind(authController)));
 
+// Preview token for editors (short-lived)
+authRouter.post(
+  "/preview-token",
+  requireAuth,
+  asyncHandler(authController.generatePreviewToken.bind(authController)),
+);
+
 export { authRouter };
