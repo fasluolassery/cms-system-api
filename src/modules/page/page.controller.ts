@@ -1,7 +1,10 @@
 import { Response } from "express";
+import jwt from "jsonwebtoken";
+import { env } from "../../config";
 import { inject, injectable } from "inversify";
 import { IPageController, IpageService } from "./interfaces";
 import { ResponseMessages, StatusCodes, TYPES } from "../../constants";
+import { NotFoundError } from "../../shared/errors/not-found.error";
 import { AuthRequest } from "../../shared/interfaces/auth-request.interface";
 import { sendSuccess } from "../../shared/utils";
 import { CreatePageDto } from "./dto/create-page.dto";
@@ -28,14 +31,37 @@ export class PageController implements IPageController {
   }
 
   async getPageBySlug(req: AuthRequest, res: Response): Promise<void> {
-    const slug = req.params.slug;
-    const result = await this.pageService.getPageBySlug(slug as string);
+    const slug = req.params.slug as string;
+    const result = await this.pageService.getPageBySlug(slug);
+
+    // If a preview token is provided allow viewing non-published pages when token is valid
+    const token = (req.query.previewToken as string) || (req.query.t as string) || null;
+    let allowed = false;
+
+    if (token) {
+      try {
+        const decoded = jwt.verify(token, env.JWT_ACCESS_SECRET) as Record<string, unknown>;
+        if (decoded && decoded.type === "preview") {
+          allowed = true;
+        }
+      } catch {
+        // invalid token -> ignore and treat as not allowed
+        allowed = false;
+      }
+    }
+
+    // Enforce published-only for anonymous requests without valid preview token
+    if (!allowed && result.status !== ("Published" as any)) {
+      // Hide non-published pages
+      throw new NotFoundError(ResponseMessages.PAGE.NOT_FOUND);
+    }
+
     sendSuccess(res, ResponseMessages.PAGE.PAGE_FETCHED_SUCCESS, result, StatusCodes.OK);
   }
 
   async getPageById(req: AuthRequest, res: Response): Promise<void> {
-    const pageId = req.params.pageId;
-    const result = await this.pageService.getPageById(pageId as string);
+    const pageId = req.params.pageId as string;
+    const result = await this.pageService.getPageById(pageId);
     sendSuccess(res, ResponseMessages.PAGE.PAGE_FETCHED_SUCCESS, result, StatusCodes.OK);
   }
 
