@@ -63,7 +63,7 @@ export class AuthService implements IAuthService {
     };
   }
 
-  async guestLogin(): Promise<LoginResult> {
+  guestLogin(): Promise<LoginResult> {
     const guestId = `guest_${uuidv4()}`;
     const userDto = mapGuestToAuthUserDto(guestId);
 
@@ -72,10 +72,10 @@ export class AuthService implements IAuthService {
       role: ROLES.GUEST,
     });
 
-    return {
+    return Promise.resolve({
       user: userDto,
       ...tokens,
-    };
+    });
   }
 
   async refreshToken(token: string): Promise<RefreshTokenResult> {

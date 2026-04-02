@@ -1,4 +1,4 @@
-import { AuthUserDto } from "../dtos";
+import type { AuthUserDto } from "../dtos";
 import { ROLES } from "../../../constants";
 
 export const mapGuestToAuthUserDto = (guestId: string): AuthUserDto => {
