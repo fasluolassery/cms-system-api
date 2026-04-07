@@ -68,6 +68,10 @@ export const ResponseMessages = {
     PAGE_DELETED_SUCCESS: "Page deleted successfully",
     NOT_FOUND: "Page not found",
     ONLY_ONE_HOMEPAGE_ALLOWED: "Only one homepage page is allowed in the system",
+    CANNOT_DELETE_PUBLISHED:
+      "Cannot delete a published page. Please change its status to Draft or Archived before deletion.",
+    CANNOT_DELETE_HOMEPAGE:
+      "Cannot delete the homepage. Please set another page as the homepage before deleting this one.",
     SCHEDULE_DATE_MUST_BE_FUTURE: "Scheduled publish date must be set to a future date",
     SCHEDULE_NOT_ALLOWED_FOR_PUBLISHED:
       "Scheduled publish date cannot be set for an already published page",

@@ -1,52 +1,127 @@
 import { inject, injectable } from "inversify";
 import { ResponseMessages, TYPES } from "../../constants";
-import { IPageRepository, IpageService } from "./interfaces";
-import { Page, PageStatus, Prisma } from "@prisma/client";
-import { CreatePageDto } from "./dto/create-page.dto";
+import { IPageRepository, IPageService } from "./interfaces";
+import { PageStatus, Prisma } from "@prisma/client";
+import {
+  CreatePageDto,
+  UpdatePageDto,
+  PageResponseDto,
+  PageListResponseDto,
+  PaginatedPageResponse,
+} from "./dto";
 import { BadRequestError, ConflictError, NotFoundError } from "../../shared/errors";
-import { UpdatePageDto } from "./dto/update-page.dto";
+import { PageMapper } from "./mappers/page.mapper";
+
+import { prisma } from "../../config/prisma.config";
 
 @injectable()
-export class PageService implements IpageService {
+export class PageService implements IPageService {
   constructor(@inject(TYPES.PageRepository) private pageRepository: IPageRepository) {}
 
-  async createPage(data: CreatePageDto, createdBy: string): Promise<Page> {
+  async createPage(data: CreatePageDto, createdBy: string): Promise<PageResponseDto> {
     const existingSlug = await this.pageRepository.getPageBySlug(data.slug);
     if (existingSlug) throw new ConflictError(ResponseMessages.PAGE.SLUG_ALREADY_EXISTS);
 
-    if (data.isHomepage) {
-      const existingHomepage = await this.pageRepository.getAllPages({ isHomepage: true });
-      if (existingHomepage.length > 0) {
-        throw new ConflictError(ResponseMessages.PAGE.ONLY_ONE_HOMEPAGE_ALLOWED);
+    return await prisma.$transaction(async (tx) => {
+      // If setting as homepage, unset any existing homepage
+      if (data.isHomepage) {
+        await tx.page.updateMany({
+          where: { isHomepage: true },
+          data: { isHomepage: false },
+        });
       }
+
+      let publishedAt: Date | null = null;
+      if (data.status === PageStatus.Published) {
+        publishedAt = new Date();
+      }
+
+      const createData: Prisma.PageCreateInput = {
+        slug: data.slug,
+        title: data.title,
+        status: data.status || PageStatus.Draft,
+        isHomepage: data.isHomepage || false,
+        createdBy,
+        updatedBy: createdBy,
+        publishedAt,
+      };
+
+      if (data.seoMetadata) {
+        const { ogMediaAssetId, twitterMediaAssetId, ...seoData } = data.seoMetadata;
+        const seoCreate: Prisma.SeoMetadataCreateWithoutPageInput = {
+          metaTitle: seoData.metaTitle ?? null,
+          metaDescription: seoData.metaDescription ?? null,
+          metaKeywords: seoData.metaKeywords ?? null,
+          ogTitle: seoData.ogTitle ?? null,
+          ogDescription: seoData.ogDescription ?? null,
+          twitterCard: seoData.twitterCard ?? null,
+          twitterTitle: seoData.twitterTitle ?? null,
+          twitterDescription: seoData.twitterDescription ?? null,
+          canonicalUrl: seoData.canonicalUrl ?? null,
+          noIndex: seoData.noIndex ?? false,
+          noFollow: seoData.noFollow ?? false,
+          createdBy,
+          ogImage: ogMediaAssetId ? { connect: { id: ogMediaAssetId } } : {},
+          twitterImage: twitterMediaAssetId ? { connect: { id: twitterMediaAssetId } } : {},
+        };
+
+        createData.seoMetadata = {
+          create: seoCreate,
+        };
+      }
+
+      const page = await tx.page.create({
+        data: createData,
+        include: {
+          seoMetadata: true,
+          pageSections: true,
+          menuItems: true,
+        },
+      });
+
+      return PageMapper.toResponse(page);
+    });
+  }
+
+  async getAllPages(
+    options: {
+      page?: number;
+      limit?: number;
+      status?: PageStatus;
+      isHomepage?: boolean;
+      search?: string;
+    } = {},
+  ): Promise<PaginatedPageResponse> {
+    const { page = 1, limit = 10, status, isHomepage, search } = options;
+    const skip = (page - 1) * limit;
+
+    const where: Prisma.PageWhereInput = {};
+    if (status) where.status = status;
+    if (isHomepage !== undefined) where.isHomepage = isHomepage;
+    if (search) {
+      where.OR = [
+        { title: { contains: search, mode: "insensitive" } },
+        { slug: { contains: search, mode: "insensitive" } },
+      ];
     }
 
-    let publishedAt: Date | null = null;
-    if (data.status === PageStatus.Published) {
-      publishedAt = new Date();
-    }
+    const [pages, total] = await Promise.all([
+      this.pageRepository.getAllPages(where, skip, limit),
+      this.pageRepository.count(where),
+    ]);
 
-    const pageData: Prisma.PageCreateInput = {
-      slug: data.slug,
-      title: data.title,
-      description: data.description || null,
-      status: data.status || PageStatus.Draft,
-      template: data.template || "default",
-      isHomepage: data.isHomepage || false,
-      scheduledPublishAt: data.scheduledPublishAt || null,
-      createdBy,
-      updatedBy: createdBy,
-      publishedAt,
+    return {
+      data: pages.map((page) => PageMapper.toListResponse(page)),
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
     };
-
-    return await this.pageRepository.createPage(pageData);
   }
 
-  async getAllPages(): Promise<Page[]> {
-    return await this.pageRepository.getAllPages();
-  }
-
-  async searchPages(query: string, limit = 10): Promise<Page[]> {
+  async searchPages(query: string, limit = 10): Promise<PageListResponseDto[]> {
     const where: Prisma.PageWhereInput = query
       ? {
           OR: [
@@ -56,27 +131,31 @@ export class PageService implements IpageService {
         }
       : {};
 
-    const pages = await this.pageRepository.getAllPages(where);
-    return pages.slice(0, limit);
+    const pages = await this.pageRepository.getAllPages(where, 0, limit);
+    return pages.map((page) => PageMapper.toListResponse(page));
   }
 
-  async getPageById(pageId: string): Promise<Page> {
+  async getPageById(pageId: string): Promise<PageResponseDto> {
     const page = await this.pageRepository.getPageById(pageId);
     if (!page) {
       throw new NotFoundError(ResponseMessages.PAGE.NOT_FOUND);
     }
-    return page;
+    return PageMapper.toResponse(page);
   }
 
-  async getPageBySlug(slug: string): Promise<Page> {
+  async getPageBySlug(slug: string): Promise<PageResponseDto> {
     const page = await this.pageRepository.getPageBySlug(slug);
     if (!page) {
       throw new NotFoundError(ResponseMessages.PAGE.NOT_FOUND);
     }
-    return page;
+    return PageMapper.toResponse(page);
   }
 
-  async updatePage(pageId: string, updateData: UpdatePageDto, updatedBy: string): Promise<Page> {
+  async updatePage(
+    pageId: string,
+    updateData: UpdatePageDto,
+    updatedBy: string,
+  ): Promise<PageResponseDto> {
     const existingPage = await this.pageRepository.getPageById(pageId);
     if (!existingPage) {
       throw new NotFoundError(ResponseMessages.PAGE.NOT_FOUND);
@@ -90,47 +169,94 @@ export class PageService implements IpageService {
       }
     }
 
-    // Homepage uniqueness: if enabling, ensure no other homepage exists
-    if (updateData.isHomepage === true && existingPage.isHomepage !== true) {
-      const existingHomepage = await this.pageRepository.getAllPages({ isHomepage: true });
-      const otherHomepage = existingHomepage.find((p) => p.id !== pageId);
-      if (otherHomepage) {
-        throw new ConflictError(ResponseMessages.PAGE.ONLY_ONE_HOMEPAGE_ALLOWED);
+    // Homepage uniqueness: if enabling, unset any existing homepage
+    return await prisma.$transaction(async (tx) => {
+      if (updateData.isHomepage === true && existingPage.isHomepage !== true) {
+        await tx.page.updateMany({
+          where: { isHomepage: true, id: { not: pageId } },
+          data: { isHomepage: false },
+        });
       }
-    }
 
-    // Scheduling rules (basic hardening)
-    if (updateData.scheduledPublishAt) {
-      const now = new Date();
-      if (updateData.scheduledPublishAt.getTime() <= now.getTime()) {
-        throw new BadRequestError(ResponseMessages.PAGE.SCHEDULE_DATE_MUST_BE_FUTURE);
+      const dataToUpdate: Prisma.PageUpdateInput = {};
+      if (updateData.slug !== undefined) dataToUpdate.slug = updateData.slug;
+      if (updateData.title !== undefined) dataToUpdate.title = updateData.title;
+      if (updateData.status !== undefined) dataToUpdate.status = updateData.status;
+      if (updateData.isHomepage !== undefined) dataToUpdate.isHomepage = updateData.isHomepage;
+      dataToUpdate.updatedBy = updatedBy;
+
+      if (updateData.seoMetadata !== undefined) {
+        const { ogMediaAssetId, twitterMediaAssetId, ...seoData } = updateData.seoMetadata;
+
+        const seoCreate: Prisma.SeoMetadataCreateWithoutPageInput = {
+          metaTitle: seoData.metaTitle ?? null,
+          metaDescription: seoData.metaDescription ?? null,
+          metaKeywords: seoData.metaKeywords ?? null,
+          ogTitle: seoData.ogTitle ?? null,
+          ogDescription: seoData.ogDescription ?? null,
+          twitterCard: seoData.twitterCard ?? null,
+          twitterTitle: seoData.twitterTitle ?? null,
+          twitterDescription: seoData.twitterDescription ?? null,
+          canonicalUrl: seoData.canonicalUrl ?? null,
+          noIndex: seoData.noIndex ?? false,
+          noFollow: seoData.noFollow ?? false,
+          createdBy: updatedBy,
+          ogImage: ogMediaAssetId ? { connect: { id: ogMediaAssetId } } : {},
+          twitterImage: twitterMediaAssetId ? { connect: { id: twitterMediaAssetId } } : {},
+        };
+
+        const seoUpdate: Prisma.SeoMetadataUpdateWithoutPageInput = {
+          updatedBy,
+          ogImage: ogMediaAssetId ? { connect: { id: ogMediaAssetId } } : {},
+          twitterImage: twitterMediaAssetId ? { connect: { id: twitterMediaAssetId } } : {},
+        };
+
+        if (seoData.metaTitle !== undefined) seoUpdate.metaTitle = seoData.metaTitle ?? null;
+        if (seoData.metaDescription !== undefined)
+          seoUpdate.metaDescription = seoData.metaDescription ?? null;
+        if (seoData.metaKeywords !== undefined)
+          seoUpdate.metaKeywords = seoData.metaKeywords ?? null;
+        if (seoData.ogTitle !== undefined) seoUpdate.ogTitle = seoData.ogTitle ?? null;
+        if (seoData.ogDescription !== undefined)
+          seoUpdate.ogDescription = seoData.ogDescription ?? null;
+        if (seoData.twitterCard !== undefined) seoUpdate.twitterCard = seoData.twitterCard ?? null;
+        if (seoData.twitterTitle !== undefined)
+          seoUpdate.twitterTitle = seoData.twitterTitle ?? null;
+        if (seoData.twitterDescription !== undefined)
+          seoUpdate.twitterDescription = seoData.twitterDescription ?? null;
+        if (seoData.canonicalUrl !== undefined)
+          seoUpdate.canonicalUrl = seoData.canonicalUrl ?? null;
+        if (seoData.noIndex !== undefined) seoUpdate.noIndex = seoData.noIndex;
+        if (seoData.noFollow !== undefined) seoUpdate.noFollow = seoData.noFollow;
+
+        dataToUpdate.seoMetadata = {
+          upsert: {
+            create: seoCreate,
+            update: seoUpdate,
+          },
+        };
       }
-      if (updateData.status === PageStatus.Published) {
-        throw new BadRequestError(ResponseMessages.PAGE.SCHEDULE_NOT_ALLOWED_FOR_PUBLISHED);
+
+      // Publish transition: set publishedAt once when transitioning to Published
+      if (
+        updateData.status === PageStatus.Published &&
+        existingPage.status !== PageStatus.Published
+      ) {
+        dataToUpdate.publishedAt = new Date();
       }
-    }
 
-    const dataToUpdate: Prisma.PageUpdateInput = {};
-    if (updateData.slug !== undefined) dataToUpdate.slug = updateData.slug;
-    if (updateData.title !== undefined) dataToUpdate.title = updateData.title;
-    if (updateData.description !== undefined) dataToUpdate.description = updateData.description;
-    if (updateData.status !== undefined) dataToUpdate.status = updateData.status;
-    if (updateData.template !== undefined) dataToUpdate.template = updateData.template;
-    if (updateData.isHomepage !== undefined) dataToUpdate.isHomepage = updateData.isHomepage;
-    if (updateData.scheduledPublishAt !== undefined)
-      dataToUpdate.scheduledPublishAt = updateData.scheduledPublishAt;
-    dataToUpdate.updatedBy = updatedBy;
+      const updatedPage = await tx.page.update({
+        where: { id: pageId },
+        data: dataToUpdate,
+        include: {
+          seoMetadata: true,
+          pageSections: true,
+          menuItems: true,
+        },
+      });
 
-    // Publish transition: set publishedAt once when transitioning to Published
-    if (
-      updateData.status === PageStatus.Published &&
-      existingPage.status !== PageStatus.Published
-    ) {
-      dataToUpdate.publishedAt = new Date();
-      dataToUpdate.scheduledPublishAt = null;
-    }
-
-    return await this.pageRepository.updatePage(pageId, dataToUpdate);
+      return PageMapper.toResponse(updatedPage);
+    });
   }
 
   async deletePage(pageId: string): Promise<void> {
@@ -138,6 +264,17 @@ export class PageService implements IpageService {
     if (!existingPage) {
       throw new NotFoundError(ResponseMessages.PAGE.NOT_FOUND);
     }
+
+    // Enterprise logic: Prevent deletion of published pages. They must be archived or drafted first.
+    if (existingPage.status === PageStatus.Published) {
+      throw new BadRequestError(ResponseMessages.PAGE.CANNOT_DELETE_PUBLISHED);
+    }
+
+    // Homepage protection: Prevent deletion of the homepage.
+    if (existingPage.isHomepage) {
+      throw new BadRequestError(ResponseMessages.PAGE.CANNOT_DELETE_HOMEPAGE);
+    }
+
     await this.pageRepository.deletePage(pageId);
   }
 }

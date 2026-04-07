@@ -22,8 +22,6 @@ authRouter.post(
   asyncHandler(authController.login.bind(authController)),
 );
 
-authRouter.post("/guest-login", asyncHandler(authController.guestLogin.bind(authController)));
-
 authRouter.post("/refresh-token", asyncHandler(authController.refreshToken.bind(authController)));
 
 authRouter.get(
