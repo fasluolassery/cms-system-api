@@ -7,8 +7,6 @@ import { cookieOptions } from "../../config/cookie.config";
 import { LoginDto, RegisterDto } from "./dtos";
 import { IAuthController, IAuthService } from "./interfaces";
 import { AuthRequest } from "../../shared/interfaces/auth-request.interface";
-import jwt from "jsonwebtoken";
-import { env } from "../../config";
 
 @injectable()
 export class AuthController implements IAuthController {
@@ -21,13 +19,6 @@ export class AuthController implements IAuthController {
 
   async login(req: Request, res: Response): Promise<void> {
     const { user, accessToken, refreshToken } = await this.authService.login(req.body as LoginDto);
-    res.cookie("refreshToken", refreshToken, cookieOptions);
-
-    sendSuccess(res, ResponseMessages.AUTH.LOGIN_SUCCESS, { user, accessToken }, StatusCodes.OK);
-  }
-
-  async guestLogin(_req: Request, res: Response): Promise<void> {
-    const { user, accessToken, refreshToken } = await this.authService.guestLogin();
     res.cookie("refreshToken", refreshToken, cookieOptions);
 
     sendSuccess(res, ResponseMessages.AUTH.LOGIN_SUCCESS, { user, accessToken }, StatusCodes.OK);
@@ -52,13 +43,10 @@ export class AuthController implements IAuthController {
     sendSuccess(res, ResponseMessages.AUTH.LOGOUT_SUCCESS, null, StatusCodes.OK);
   }
 
-  generatePreviewToken(req: AuthRequest, res: Response): void {
-    // Create a short-lived preview token for editors
-    const userId = req.user!.id;
-    const token = jwt.sign({ type: "preview", userId }, env.JWT_ACCESS_SECRET, {
-      expiresIn: "15m",
-    });
+  async generatePreviewToken(req: AuthRequest, res: Response): Promise<void> {
+    const slug = (req.query.slug as string) || "any";
+    const token = await this.authService.generatePreviewToken(slug);
 
-    sendSuccess(res, "Preview token created", { previewToken: token }, StatusCodes.OK);
+    sendSuccess(res, "Preview token created successfully", { previewToken: token }, StatusCodes.OK);
   }
 }
