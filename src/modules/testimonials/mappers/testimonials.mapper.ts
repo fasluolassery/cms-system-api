@@ -25,7 +25,6 @@ export const mapToTestimonialsDto = (
     pageSectionId: data.pageSectionId,
     title: data.title,
     subtitle: data.subtitle,
-    isActive: data.isActive,
     createdBy: data.createdBy,
     updatedBy: data.updatedBy,
     createdAt: data.createdAt,

@@ -7,7 +7,6 @@ export const CreatePromoBannerSchema = z.object({
   imageUrl: z.uuid("Invalid image ID"),
   buttonText: z.string().optional(),
   buttonLink: z.url("Invalid button link URL").optional(),
-  isActive: z.boolean().default(true),
 });
 
 export type CreatePromoBannerDto = z.infer<typeof CreatePromoBannerSchema>;

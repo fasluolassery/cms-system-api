@@ -8,7 +8,6 @@ export const PromoBannerDtoSchema = z.object({
   imageUrl: z.string(),
   buttonText: z.string().nullable(),
   buttonLink: z.string().nullable(),
-  isActive: z.boolean(),
   createdBy: z.string(),
   updatedBy: z.string().nullable(),
   createdAt: z.date(),

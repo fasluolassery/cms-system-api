@@ -9,7 +9,6 @@ export const HeroBannerDtoSchema = z.object({
   mobileImage: z.string().nullable(),
   buttonText: z.string().nullable(),
   buttonUrl: z.string().nullable(),
-  isActive: z.boolean(),
   createdBy: z.string(),
   updatedBy: z.string().nullable(),
   createdAt: z.date(),

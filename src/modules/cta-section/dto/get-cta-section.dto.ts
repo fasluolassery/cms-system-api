@@ -8,7 +8,6 @@ export const CtaSectionDtoSchema = z.object({
   buttonText: z.string().nullable(),
   buttonUrl: z.string().nullable(),
   mediaAssetId: z.string().nullable(),
-  isActive: z.boolean(),
   createdBy: z.string(),
   updatedBy: z.string().nullable(),
   createdAt: z.date(),

@@ -15,6 +15,7 @@ export interface MenuItemDto {
   updatedBy: string | null;
   createdAt: Date;
   updatedAt: Date;
+  page: { slug: string } | null;
   children: MenuItemDto[];
 }
 
@@ -34,6 +35,7 @@ export const MenuItemDtoSchema: z.ZodType<MenuItemDto> = z.lazy(() =>
     updatedBy: z.string().nullable(),
     createdAt: z.date(),
     updatedAt: z.date(),
+    page: z.object({ slug: z.string() }).nullable(),
     children: z.array(MenuItemDtoSchema),
   }),
 );

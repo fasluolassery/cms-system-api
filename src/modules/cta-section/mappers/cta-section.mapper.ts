@@ -10,7 +10,6 @@ export const mapToCtaSectionDto = (section: CtaSection): CtaSectionDto => {
     buttonText: section.buttonText,
     buttonUrl: section.buttonUrl,
     mediaAssetId: section.mediaAssetId,
-    isActive: section.isActive,
     createdBy: section.createdBy,
     updatedBy: section.updatedBy,
     createdAt: section.createdAt,

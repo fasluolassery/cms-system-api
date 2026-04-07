@@ -10,7 +10,6 @@ export const mapToPromoBannerDto = (banner: PromoBanner): PromoBannerDto => {
     imageUrl: banner.mediaAssetId,
     buttonText: banner.buttonText,
     buttonLink: banner.buttonLink,
-    isActive: banner.isActive,
     createdBy: banner.createdBy,
     updatedBy: banner.updatedBy,
     createdAt: banner.createdAt,

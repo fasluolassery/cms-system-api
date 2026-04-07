@@ -16,7 +16,6 @@ export const FaqDtoSchema = z.object({
   pageSectionId: z.string().uuid(),
   title: z.string(),
   subtitle: z.string().nullable(),
-  isActive: z.boolean(),
   createdBy: z.string(),
   updatedBy: z.string().nullable(),
   createdAt: z.date(),

@@ -6,7 +6,7 @@ export const CreateTestimonialItemSchema = z.object({
   authorTitle: z.string().optional(),
   mediaAssetId: z.string().uuid("Invalid media asset ID").optional(),
   rating: z.number().int().min(1).max(5).default(5),
-  sortOrder: z.number().int().min(0),
+  sortOrder: z.number().int().min(1),
   isActive: z.boolean().default(true),
 });
 
@@ -14,7 +14,6 @@ export const CreateTestimonialsSchema = z.object({
   pageSectionId: z.string().uuid("Invalid page section ID"),
   title: z.string().min(1, "Title is required"),
   subtitle: z.string().optional(),
-  isActive: z.boolean().default(true),
   items: z.array(CreateTestimonialItemSchema).min(1, "At least one testimonial is required"),
 });
 

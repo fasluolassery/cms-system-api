@@ -5,7 +5,7 @@ export const CreateFeaturedCategoryItemSchema = z.object({
   description: z.string().optional(),
   imageUrl: z.uuid("Invalid image ID"),
   slug: z.string().optional(),
-  sortOrder: z.number().int().min(0),
+  sortOrder: z.number().int().min(1),
   isActive: z.boolean().default(true),
 });
 
@@ -13,7 +13,6 @@ export const CreateFeaturedCategoriesSchema = z.object({
   pageSectionId: z.uuid("Invalid page section ID"),
   title: z.string().min(1, "Title is required"),
   subtitle: z.string().optional(),
-  isActive: z.boolean().default(true),
   items: z.array(CreateFeaturedCategoryItemSchema).min(1, "At least one item is required"),
 });
 

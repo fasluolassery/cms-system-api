@@ -8,7 +8,6 @@ export const UpdateFaqItemSchema = CreateFaqItemSchema.partial().extend({
 export const UpdateFaqSchema = z.object({
   title: z.string().min(1).optional(),
   subtitle: z.string().optional(),
-  isActive: z.boolean().optional(),
   items: z.array(UpdateFaqItemSchema).optional(),
 });
 

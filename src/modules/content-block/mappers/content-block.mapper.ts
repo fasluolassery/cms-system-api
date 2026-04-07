@@ -12,7 +12,6 @@ export const mapToContentBlockDto = (block: ContentBlock): ContentBlockDto => {
     imagePosition: block.imagePosition as "Left" | "Right",
     buttonText: block.buttonText,
     buttonUrl: block.buttonUrl,
-    isActive: block.isActive,
     createdBy: block.createdBy,
     updatedBy: block.updatedBy,
     createdAt: block.createdAt,

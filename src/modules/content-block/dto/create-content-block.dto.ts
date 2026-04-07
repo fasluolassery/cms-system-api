@@ -27,7 +27,6 @@ export const CreateContentBlockSchema = z.object({
   imagePosition: z.enum(["Left", "Right"]).default("Left"),
   buttonText: z.string().optional(),
   buttonUrl: buttonLinkSchema.optional(),
-  isActive: z.boolean().default(true),
 });
 
 export type CreateContentBlockDto = z.infer<typeof CreateContentBlockSchema>;

@@ -1,5 +1,6 @@
-import type { Response } from "express";
+import type { Request, Response } from "express";
 import { inject, injectable } from "inversify";
+import { MenuLocation } from "@prisma/client";
 import { TYPES, ResponseMessages } from "../../constants";
 import type { AuthRequest } from "../../shared/interfaces/auth-request.interface";
 import { sendSuccess } from "../../shared/utils";
@@ -20,6 +21,12 @@ export class MenuController implements IMenuController {
   async getMenuById(req: AuthRequest, res: Response): Promise<void> {
     const { id } = req.params;
     const menu = await this.menuService.getMenuById(id as string);
+    sendSuccess(res, ResponseMessages.MENU.MENU_FETCHED_SUCCESS, menu);
+  }
+
+  async getMenuByLocation(req: Request, res: Response): Promise<void> {
+    const { location } = req.params;
+    const menu = await this.menuService.getMenuByLocation(location as MenuLocation);
     sendSuccess(res, ResponseMessages.MENU.MENU_FETCHED_SUCCESS, menu);
   }
 

@@ -26,7 +26,6 @@ export const UpdateContentBlockSchema = z.object({
   imagePosition: z.enum(["Left", "Right"]).optional(),
   buttonText: z.string().optional(),
   buttonUrl: buttonLinkSchema.optional(),
-  isActive: z.boolean().optional(),
 });
 
 export type UpdateContentBlockDto = z.infer<typeof UpdateContentBlockSchema>;
