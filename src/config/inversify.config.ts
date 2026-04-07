@@ -52,7 +52,7 @@ import { MediaController } from "../modules/media/media.controller";
 import type { IAdminController, IAdminService } from "../modules/admin/interfaces";
 import type { IUserController, IUserRepository, IUserService } from "../modules/user/interfaces";
 import type { IAuthController, IAuthService } from "../modules/auth/interfaces";
-import type { IPageController, IpageService } from "../modules/page/interfaces";
+import type { IPageController, IPageService } from "../modules/page/interfaces";
 import type {
   IPageSectionController,
   IPageSectionRepository,
@@ -122,7 +122,7 @@ container.bind<IAdminService>(TYPES.AdminService).to(AdminService);
 
 // Page Module
 container.bind<PageRepository>(TYPES.PageRepository).to(PageRepository);
-container.bind<IpageService>(TYPES.PageService).to(PageService);
+container.bind<IPageService>(TYPES.PageService).to(PageService);
 container.bind<IPageController>(TYPES.PageController).to(PageController);
 
 // PageSection Module
