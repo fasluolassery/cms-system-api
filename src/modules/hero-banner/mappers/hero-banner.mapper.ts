@@ -11,7 +11,6 @@ export const mapToHeroBannerDto = (banner: HeroBanner): HeroBannerDto => {
     mobileImage: banner.mobileMediaAssetId,
     buttonText: banner.buttonText,
     buttonUrl: banner.buttonUrl,
-    isActive: banner.isActive,
     createdBy: banner.createdBy,
     updatedBy: banner.updatedBy,
     createdAt: banner.createdAt,

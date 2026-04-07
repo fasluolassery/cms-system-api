@@ -39,7 +39,6 @@ export class PageSectionService implements IPageSectionService {
       type: data.type,
       sortOrder: data.sortOrder,
       isActive: data.isActive ?? true,
-      data: (data.data as Prisma.InputJsonValue) ?? {},
       createdBy,
       updatedBy: createdBy,
     };
@@ -85,7 +84,6 @@ export class PageSectionService implements IPageSectionService {
 
     if (data.type !== undefined) updateData.type = data.type;
     if (data.isActive !== undefined) updateData.isActive = data.isActive;
-    if (data.data !== undefined) updateData.data = data.data as Prisma.InputJsonValue;
     updateData.updatedBy = updatedBy;
 
     return this.sectionRepository.update(sectionId, updateData);

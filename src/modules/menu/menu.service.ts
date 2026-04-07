@@ -1,5 +1,5 @@
 import { inject, injectable } from "inversify";
-import { Prisma } from "@prisma/client";
+import { MenuLocation, Prisma } from "@prisma/client";
 import { ResponseMessages, TYPES } from "../../constants";
 import { BadRequestError, ConflictError, NotFoundError } from "../../shared/errors";
 import type { IMenuRepository, IMenuService } from "./interfaces";
@@ -77,6 +77,14 @@ export class MenuService implements IMenuService {
 
   async getMenuById(id: string): Promise<MenuDto> {
     const menu = await this.menuRepository.findMenuWithItemsById(id);
+    if (!menu) {
+      throw new NotFoundError(ResponseMessages.MENU.MENU_NOT_FOUND);
+    }
+    return mapToMenuDto(menu);
+  }
+
+  async getMenuByLocation(location: MenuLocation): Promise<MenuDto> {
+    const menu = await this.menuRepository.findMenuWithItemsByLocation(location);
     if (!menu) {
       throw new NotFoundError(ResponseMessages.MENU.MENU_NOT_FOUND);
     }

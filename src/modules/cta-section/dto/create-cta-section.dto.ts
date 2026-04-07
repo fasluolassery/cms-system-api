@@ -7,7 +7,6 @@ export const CreateCtaSectionSchema = z.object({
   buttonText: z.string().optional(),
   buttonUrl: z.string().url("Invalid button URL").optional(),
   mediaAssetId: z.string().uuid("Invalid media asset ID").optional(),
-  isActive: z.boolean().default(true),
 });
 
 export type CreateCtaSectionDto = z.infer<typeof CreateCtaSectionSchema>;

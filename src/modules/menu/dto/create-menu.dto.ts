@@ -3,7 +3,7 @@ import { MenuLocation } from "@prisma/client";
 
 export const CreateMenuItemSchema = z.object({
   label: z.string().min(1, "Label is required"),
-  sortOrder: z.number().int().min(0),
+  sortOrder: z.number().int().min(1),
   isActive: z.boolean().default(true),
   openInNewTab: z.boolean().default(false),
   icon: z.string().optional(),

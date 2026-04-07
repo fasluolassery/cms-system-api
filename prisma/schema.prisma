@@ -4,13 +4,13 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 enum Role {
   ADMIN
   SUPER_ADMIN
   USER
-  GUEST
 }
 
 model User {
@@ -51,12 +51,9 @@ model Page {
   id                 String        @id @default(uuid())
   slug               String        @unique
   title              String
-  description        String?
   status             PageStatus    @default(Draft)
-  template           String        @default("default")
   isHomepage         Boolean       @default(false) @map("is_homepage")
   publishedAt        DateTime?     @map("published_at")
-  scheduledPublishAt DateTime?     @map("scheduled_publish_at")
   createdBy          String        @map("created_by")
   updatedBy          String?       @map("updated_by")
   createdAt          DateTime      @default(now()) @map("created_at")
@@ -74,7 +71,6 @@ model PageSection {
   type               PageSectionType     @default(Custom) @map("section_type")
   sortOrder          Int                 @map("sort_order")
   isActive           Boolean             @default(true) @map("is_active")
-  data               Json                @default("{}") @map("data")
   createdBy          String              @map("created_by")
   updatedBy          String?             @map("updated_by")
   createdAt          DateTime            @default(now()) @map("created_at")
@@ -104,7 +100,6 @@ model HeroBanner {
   mobileMediaAssetId  String?  @map("mobile_media_asset_id")
   buttonText          String?  @map("button_text")
   buttonUrl           String?  @map("button_url")
-  isActive            Boolean  @default(true) @map("is_active")
   createdBy           String   @map("created_by")
   updatedBy           String?  @map("updated_by")
   createdAt           DateTime @default(now()) @map("created_at")
@@ -123,7 +118,6 @@ model FeaturedCategories {
   title         String
   subtitle      String?
   items         FeaturedCategoryItem[]
-  isActive      Boolean                @default(true) @map("is_active")
   createdBy     String                 @map("created_by")
   updatedBy     String?                @map("updated_by")
   createdAt     DateTime               @default(now()) @map("created_at")
@@ -161,7 +155,6 @@ model PromoBanner {
   mediaAssetId  String  @map("media_asset_id")
   buttonText    String?  @map("button_text")
   buttonLink    String?  @map("button_link")
-  isActive      Boolean  @default(true) @map("is_active")
   createdBy     String   @map("created_by")
   updatedBy     String?  @map("updated_by")
   createdAt     DateTime @default(now()) @map("created_at")
@@ -179,7 +172,6 @@ model Testimonials {
   title         String
   subtitle      String?
   items         TestimonialItem[]
-  isActive      Boolean           @default(true) @map("is_active")
   createdBy     String            @map("created_by")
   updatedBy     String?           @map("updated_by")
   createdAt     DateTime          @default(now()) @map("created_at")
@@ -225,7 +217,6 @@ model ContentBlock {
   imagePosition ImagePosition @default(Left) @map("image_position")
   buttonText    String?       @map("button_text")
   buttonUrl     String?       @map("button_url")
-  isActive      Boolean       @default(true) @map("is_active")
   createdBy     String        @map("created_by")
   updatedBy     String?       @map("updated_by")
   createdAt     DateTime      @default(now()) @map("created_at")
@@ -245,7 +236,6 @@ model CtaSection {
   buttonText    String?  @map("button_text")
   buttonUrl     String?  @map("button_url")
   mediaAssetId  String?  @map("background_media_asset_id")
-  isActive      Boolean  @default(true) @map("is_active")
   createdBy     String   @map("created_by")
   updatedBy     String?  @map("updated_by")
   createdAt     DateTime @default(now()) @map("created_at")
@@ -263,7 +253,6 @@ model Faq {
   title         String
   subtitle      String?
   items         FaqItem[]
-  isActive      Boolean   @default(true) @map("is_active")
   createdBy     String    @map("created_by")
   updatedBy     String?   @map("updated_by")
   createdAt     DateTime  @default(now()) @map("created_at")

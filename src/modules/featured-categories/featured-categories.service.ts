@@ -115,7 +115,6 @@ export class FeaturedCategoriesService implements IFeaturedCategoriesService {
     // ---- explicit field mapping (safe for exactOptionalPropertyTypes)
     if (categoriesData.title !== undefined) updateInput.title = categoriesData.title;
     if (categoriesData.subtitle !== undefined) updateInput.subtitle = categoriesData.subtitle;
-    if (categoriesData.isActive !== undefined) updateInput.isActive = categoriesData.isActive;
 
     // ---- items handling
     if (items) {

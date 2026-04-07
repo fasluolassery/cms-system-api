@@ -27,7 +27,6 @@ export const CreateHeroBannerSchema = z
     mobileImage: z.uuid({ message: "Invalid mobile image id" }).optional(),
     buttonText: z.string().optional(),
     buttonUrl: buttonLinkSchema.optional(),
-    isActive: z.boolean().default(true),
   })
   .refine(
     (data) => {

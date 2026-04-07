@@ -1,8 +1,10 @@
 import type { Menu, MenuItem } from "@prisma/client";
 import type { MenuDto, MenuItemDto } from "../dto";
 
-const buildItemTree = (items: MenuItem[]): MenuItemDto[] => {
-  const byId = new Map<string, MenuItem & { children: MenuItemDto[] }>();
+type MenuItemWithPage = MenuItem & { page: { slug: string } | null };
+
+const buildItemTree = (items: MenuItemWithPage[]): MenuItemDto[] => {
+  const byId = new Map<string, MenuItemWithPage & { children: MenuItemDto[] }>();
   const roots: MenuItemDto[] = [];
 
   items.forEach((item) => {
@@ -11,6 +13,7 @@ const buildItemTree = (items: MenuItem[]): MenuItemDto[] => {
 
   items.forEach((item) => {
     const current = byId.get(item.id)!;
+
     if (item.parentId) {
       const parent = byId.get(item.parentId);
       if (parent) {
@@ -23,8 +26,7 @@ const buildItemTree = (items: MenuItem[]): MenuItemDto[] => {
     }
   });
 
-  // Ensure children arrays are sorted by sortOrder
-  const sortTree = (nodes: MenuItemDto[]) => {
+  const sortTree = (nodes: MenuItemDto[]): void => {
     nodes.sort((a, b) => a.sortOrder - b.sortOrder);
     nodes.forEach((n) => sortTree(n.children));
   };
@@ -34,7 +36,7 @@ const buildItemTree = (items: MenuItem[]): MenuItemDto[] => {
   return roots;
 };
 
-export const mapToMenuDto = (menu: Menu & { items: MenuItem[] }): MenuDto => {
+export const mapToMenuDto = (menu: Menu & { items: MenuItemWithPage[] }): MenuDto => {
   return {
     id: menu.id,
     name: menu.name,

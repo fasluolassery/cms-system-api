@@ -25,7 +25,6 @@ export const UpdateHeroBannerSchema = z.object({
   mobileImage: z.uuid("Invalid mobile image URL").optional(),
   buttonText: z.string().optional(),
   buttonUrl: buttonLinkSchema.optional(),
-  isActive: z.boolean().optional(),
 });
 
 export type UpdateHeroBannerDto = z.infer<typeof UpdateHeroBannerSchema>;

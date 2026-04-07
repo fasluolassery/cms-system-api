@@ -18,6 +18,8 @@ menuRouter
     controller.createMenu.bind(controller),
   );
 
+menuRouter.get("/location/:location", controller.getMenuByLocation.bind(controller));
+
 menuRouter
   .route("/:id")
   .get(

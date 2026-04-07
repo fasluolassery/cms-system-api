@@ -8,7 +8,6 @@ export const UpdateFeaturedCategoryItemSchema = CreateFeaturedCategoryItemSchema
 export const UpdateFeaturedCategoriesSchema = z.object({
   title: z.string().min(1).optional(),
   subtitle: z.string().optional(),
-  isActive: z.boolean().optional(),
   items: z.array(UpdateFeaturedCategoryItemSchema).optional(),
 });
 

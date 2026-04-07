@@ -6,7 +6,6 @@ export const UpdatePromoBannerSchema = z.object({
   imageUrl: z.uuid().optional(),
   buttonText: z.string().optional(),
   buttonLink: z.url().optional(),
-  isActive: z.boolean().optional(),
 });
 
 export type UpdatePromoBannerDto = z.infer<typeof UpdatePromoBannerSchema>;
