@@ -3,6 +3,7 @@ import { container } from "../../config";
 import type { IPageController } from "./interfaces";
 import { TYPES } from "../../constants";
 import { requireAuth, requireRole, validate } from "../../shared/middlewares";
+import asyncHandler from "express-async-handler";
 import {
   createPageSchema,
   GetPageByIdParamsSchema,
@@ -18,23 +19,23 @@ pageRouter
   .get(
     requireAuth,
     requireRole(["ADMIN", "SUPER_ADMIN"]),
-    pageController.getAllPages.bind(pageController),
+    asyncHandler(pageController.getAllPages.bind(pageController)),
   )
   .post(
     requireAuth,
     requireRole(["ADMIN", "SUPER_ADMIN"]),
     validate(createPageSchema),
-    pageController.createPage.bind(pageController),
+    asyncHandler(pageController.createPage.bind(pageController)),
   );
 
 pageRouter.get(
   "/slug/:slug",
   validate(GetPageBySlugParamsSchema, "params"),
-  pageController.getPageBySlug.bind(pageController),
+  asyncHandler(pageController.getPageBySlug.bind(pageController)),
 );
 
 // Public search endpoint for suggestions (title / slug)
-pageRouter.get("/search", pageController.searchPages.bind(pageController));
+pageRouter.get("/search", asyncHandler(pageController.searchPages.bind(pageController)));
 
 pageRouter
   .route("/:pageId")
@@ -42,19 +43,19 @@ pageRouter
     requireAuth,
     requireRole(["ADMIN", "SUPER_ADMIN"]),
     validate(GetPageByIdParamsSchema, "params"),
-    pageController.getPageById.bind(pageController),
+    asyncHandler(pageController.getPageById.bind(pageController)),
   )
   .patch(
     requireAuth,
     requireRole(["ADMIN", "SUPER_ADMIN"]),
     validate(updatePageSchema),
-    pageController.updatePage.bind(pageController),
+    asyncHandler(pageController.updatePage.bind(pageController)),
   )
   .delete(
     requireAuth,
     requireRole(["ADMIN", "SUPER_ADMIN"]),
     validate(GetPageByIdParamsSchema, "params"),
-    pageController.deletePage.bind(pageController),
+    asyncHandler(pageController.deletePage.bind(pageController)),
   );
 
 export { pageRouter };
