@@ -5,3 +5,7 @@ dist
 *.log
 .vscode/
 /src/generated/prisma
+
+# user uploads (keep the folder, not the files)
+public/uploads/*
+!public/uploads/.gitkeep
